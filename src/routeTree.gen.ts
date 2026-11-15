@@ -10,10 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as PedidoRouteImport } from './routes/pedido'
 import { Route as ProdutosRouteImport } from './routes/produtos'
+import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as AuthenticatedFinalizarCompraRouteImport } from './routes/_authenticated/finalizar-compra'
+import { Route as AuthenticatedMinhaContaRouteImport } from './routes/_authenticated/minha-conta'
 import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
 import { Route as ApiPublicMercadopagoRouteImport } from './routes/api/public/mercadopago'
 
@@ -22,9 +27,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntrarRoute = EntrarRouteImport.update({
+  id: '/entrar',
+  path: '/entrar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PedidoRoute = PedidoRouteImport.update({
@@ -37,10 +51,26 @@ const ProdutosRoute = ProdutosRouteImport.update({
   path: '/produtos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
+  id: '/redefinir-senha',
+  path: '/redefinir-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedFinalizarCompraRoute =
+  AuthenticatedFinalizarCompraRouteImport.update({
+    id: '/finalizar-compra',
+    path: '/finalizar-compra',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMinhaContaRoute = AuthenticatedMinhaContaRouteImport.update({
+  id: '/minha-conta',
+  path: '/minha-conta',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
   id: '/produto/$slug',
@@ -56,28 +86,41 @@ const ApiPublicMercadopagoRoute = ApiPublicMercadopagoRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/entrar': typeof EntrarRoute
   '/pedido': typeof PedidoRoute
   '/produtos': typeof ProdutosRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sobre': typeof SobreRoute
+  '/finalizar-compra': typeof AuthenticatedFinalizarCompraRoute
+  '/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/mercadopago': typeof ApiPublicMercadopagoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/entrar': typeof EntrarRoute
   '/pedido': typeof PedidoRoute
   '/produtos': typeof ProdutosRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sobre': typeof SobreRoute
+  '/finalizar-compra': typeof AuthenticatedFinalizarCompraRoute
+  '/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/mercadopago': typeof ApiPublicMercadopagoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/contato': typeof ContatoRoute
+  '/entrar': typeof EntrarRoute
   '/pedido': typeof PedidoRoute
   '/produtos': typeof ProdutosRoute
+  '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sobre': typeof SobreRoute
+  '/_authenticated/finalizar-compra': typeof AuthenticatedFinalizarCompraRoute
+  '/_authenticated/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/api/public/mercadopago': typeof ApiPublicMercadopagoRoute
 }
@@ -86,36 +129,52 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contato'
+    | '/entrar'
     | '/pedido'
     | '/produtos'
+    | '/redefinir-senha'
     | '/sobre'
+    | '/finalizar-compra'
+    | '/minha-conta'
     | '/produto/$slug'
     | '/api/public/mercadopago'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contato'
+    | '/entrar'
     | '/pedido'
     | '/produtos'
+    | '/redefinir-senha'
     | '/sobre'
+    | '/finalizar-compra'
+    | '/minha-conta'
     | '/produto/$slug'
     | '/api/public/mercadopago'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/contato'
+    | '/entrar'
     | '/pedido'
     | '/produtos'
+    | '/redefinir-senha'
     | '/sobre'
+    | '/_authenticated/finalizar-compra'
+    | '/_authenticated/minha-conta'
     | '/produto/$slug'
     | '/api/public/mercadopago'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ContatoRoute: typeof ContatoRoute
+  EntrarRoute: typeof EntrarRoute
   PedidoRoute: typeof PedidoRoute
   ProdutosRoute: typeof ProdutosRoute
+  RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SobreRoute: typeof SobreRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
   ApiPublicMercadopagoRoute: typeof ApiPublicMercadopagoRoute
@@ -130,11 +189,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contato': {
       id: '/contato'
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entrar': {
+      id: '/entrar'
+      path: '/entrar'
+      fullPath: '/entrar'
+      preLoaderRoute: typeof EntrarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pedido': {
@@ -151,12 +224,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProdutosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/redefinir-senha': {
+      id: '/redefinir-senha'
+      path: '/redefinir-senha'
+      fullPath: '/redefinir-senha'
+      preLoaderRoute: typeof RedefinirSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sobre': {
       id: '/sobre'
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/finalizar-compra': {
+      id: '/_authenticated/finalizar-compra'
+      path: '/finalizar-compra'
+      fullPath: '/finalizar-compra'
+      preLoaderRoute: typeof AuthenticatedFinalizarCompraRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/minha-conta': {
+      id: '/_authenticated/minha-conta'
+      path: '/minha-conta'
+      fullPath: '/minha-conta'
+      preLoaderRoute: typeof AuthenticatedMinhaContaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/produto/$slug': {
       id: '/produto/$slug'
@@ -175,11 +269,27 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedFinalizarCompraRoute: typeof AuthenticatedFinalizarCompraRoute
+  AuthenticatedMinhaContaRoute: typeof AuthenticatedMinhaContaRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedFinalizarCompraRoute: AuthenticatedFinalizarCompraRoute,
+  AuthenticatedMinhaContaRoute: AuthenticatedMinhaContaRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ContatoRoute: ContatoRoute,
+  EntrarRoute: EntrarRoute,
   PedidoRoute: PedidoRoute,
   ProdutosRoute: ProdutosRoute,
+  RedefinirSenhaRoute: RedefinirSenhaRoute,
   SobreRoute: SobreRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
   ApiPublicMercadopagoRoute: ApiPublicMercadopagoRoute,

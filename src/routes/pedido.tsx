@@ -1,15 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { whatsappLink } from "@/config/brand";
+import { confirmPayment } from "@/lib/checkout.functions";
 
-type Status = "aprovado" | "pendente" | "recusado";
-const STATUSES: Status[] = ["aprovado", "pendente", "recusado"];
+type Resultado = "aprovado" | "pendente" | "recusado";
+const RESULTS: Resultado[] = ["aprovado", "pendente", "recusado"];
+const idOf = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, 40) : undefined);
 
 export const Route = createFileRoute("/pedido")({
-  validateSearch: (s: Record<string, unknown>): { status?: Status | undefined; payment_id?: string | undefined } => ({
-    status: STATUSES.includes(s["status"] as Status) ? (s["status"] as Status) : undefined,
-    payment_id: typeof s["payment_id"] === "string" || typeof s["payment_id"] === "number" ? String(s["payment_id"]).slice(0, 40) : undefined,
+  validateSearch: (s: Record<string, unknown>): { resultado?: Resultado | undefined; payment_id?: string | undefined; pedido?: string | undefined } => ({
+    resultado: RESULTS.includes(s["resultado"] as Resultado) ? (s["resultado"] as Resultado) : undefined,
+    payment_id: idOf(s["payment_id"]),
+    pedido: idOf(s["pedido"]),
   }),
   head: () => ({
     meta: [
@@ -25,33 +29,42 @@ export const Route = createFileRoute("/pedido")({
   component: PedidoPage,
 });
 
-const COPY: Record<Status, { title: string; text: string }> = {
-  aprovado: { title: "Pagamento aprovado!", text: "Obrigado pela compra. Envie seus dados de entrega pelo WhatsApp para combinarmos o frete e o prazo." },
-  pendente: { title: "Pagamento em análise", text: "Assim que o pagamento for confirmado, começamos a produzir sua peça. Se pagou com Pix ou boleto, isso pode levar alguns minutos." },
-  recusado: { title: "Pagamento não concluído", text: "Nenhum valor foi cobrado. Você pode tentar novamente pelo carrinho ou finalizar o pedido pelo WhatsApp." },
+const COPY: Record<Resultado, { title: string; text: string }> = {
+  aprovado: { title: "Pagamento aprovado!", text: "Obrigado pela compra. Já recebemos seu pedido e o endereço de entrega. Vamos falar com você pelo WhatsApp para combinar o frete e o prazo." },
+  pendente: { title: "Pagamento em análise", text: "Assim que o pagamento for confirmado, seu pedido entra em produção. Pix e boleto podem levar alguns minutos." },
+  recusado: { title: "Pagamento não concluído", text: "Nenhum valor foi cobrado. Você pode tentar novamente pelo carrinho." },
 };
+const FROM_STATUS: Record<string, Resultado> = { pago: "aprovado", em_analise: "pendente", aguardando_pagamento: "pendente", recusado: "recusado", cancelado: "recusado" };
 
 function PedidoPage() {
-  const { status = "pendente", payment_id } = Route.useSearch();
+  const { resultado = "pendente", payment_id, pedido } = Route.useSearch();
+  const [status, setStatus] = useState<Resultado>(resultado);
   const { clear } = useCart();
+  const confirm = useServerFn(confirmPayment);
+
   useEffect(() => {
-    if (status === "aprovado") clear();
+    if (!payment_id || !/^\d+$/.test(payment_id)) return;
+    confirm({ data: { paymentId: payment_id } })
+      .then((r) => { if (r.ok) setStatus(FROM_STATUS[r.status] ?? "pendente"); })
+      .catch(() => {});
+  }, [payment_id, confirm]);
+  useEffect(() => {
+    if (status !== "recusado") clear();
   }, [status, clear]);
+
   const copy = COPY[status];
-  const wa = whatsappLink(
-    `Olá, OE Studio! Fiz um pedido pelo site${payment_id ? ` (pagamento nº ${payment_id})` : ""}. Seguem meus dados de entrega:`,
-  );
+  const code = pedido?.slice(0, 8).toUpperCase();
+  const wa = whatsappLink(`Olá, OE Studio! Fiz o pedido nº ${code ?? ""} pelo site.`);
 
   return (
     <section className="container-oe flex min-h-[60vh] flex-col items-start justify-center py-24">
       <p className="eyebrow">Seu pedido</p>
       <h1 className="mt-4 text-4xl lg:text-5xl">{copy.title}</h1>
       <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">{copy.text}</p>
-      {payment_id && <p className="mt-4 text-sm text-muted-foreground">Nº do pagamento: {payment_id}</p>}
+      {code && <p className="mt-4 text-sm text-muted-foreground">Pedido nº {code}</p>}
       <div className="mt-10 flex flex-wrap gap-3">
-        {wa && status !== "recusado" && (
-          <a href={wa} target="_blank" rel="noreferrer" className="btn-oe">Enviar dados de entrega</a>
-        )}
+        <Link to="/minha-conta" className="btn-oe">Ver meus pedidos</Link>
+        {wa && status !== "recusado" && <a href={wa} target="_blank" rel="noreferrer" className="btn-oe-outline">Falar no WhatsApp</a>}
         <Link to="/produtos" search={{}} className="btn-oe-outline">Continuar comprando</Link>
       </div>
     </section>
