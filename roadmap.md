@@ -15,3 +15,10 @@
 - [ ] Na compra: exigir login e pedir endereço de entrega.
 
 - [x] Aplicar nome PRimtZ, logo enviada, favicon e paleta azul-marinho/ciano/magenta; preservar catálogo, login e carrinho.
+
+## Coleção Mokis e linhas da loja
+- [ ] Criar seis abas: Mokis, utilitários, bonecos, personalizados, religiosos e sua ideia.
+- [ ] Preparar Mokis escolhido/aleatório sem cobrar valores inventados.
+- [ ] Manter catálogo, carrinho e pagamento existentes; acrescentar Mercado Livre e seção de canais.
+- [ ] Testar navegação, escolhas dos Mokis, filtros e envio de ideia pelo WhatsApp.
+- [ ] Preços definitivos dos Mokis e links de lojas: aguardam usuário.
