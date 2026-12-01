@@ -1,6 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -8,13 +6,6 @@ import { colors, displayPrice, formatPrice, getProduct, imageForColor } from "@/
 import { cartTotal, MAX_QTY, orderMessage } from "@/lib/cart-logic";
 import { useCart } from "@/lib/cart";
 import { whatsappLink } from "@/config/brand";
-import { createPayment } from "@/lib/checkout.functions";
-
-const PAY_ERRORS = {
-  not_configured: "O pagamento no site ainda está sendo ativado. Por enquanto, finalize pelo WhatsApp.",
-  no_price: "Algum produto do carrinho ainda não tem preço. Finalize pelo WhatsApp.",
-  provider: "Não foi possível abrir o pagamento agora. Tente de novo ou finalize pelo WhatsApp.",
-} as const;
 
 export function CartButton() {
   const { count, setOpen } = useCart();
@@ -31,28 +22,10 @@ export function CartButton() {
 }
 
 export function CartDrawer() {
+  const navigate = useNavigate();
   const { items, count, open, setOpen, update, clear } = useCart();
   const total = cartTotal(items);
   const wa = items.length ? whatsappLink(orderMessage(items)) : "";
-  const pay = useServerFn(createPayment);
-  const [paying, setPaying] = useState(false);
-  const [payError, setPayError] = useState("");
-
-  async function payOnline() {
-    setPaying(true);
-    setPayError("");
-    try {
-      const r = await pay({ data: { items } });
-      if (r.ok) {
-        window.location.href = r.url;
-        return;
-      }
-      setPayError(PAY_ERRORS[r.error]);
-    } catch {
-      setPayError(PAY_ERRORS.provider);
-    }
-    setPaying(false);
-  }
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -114,11 +87,13 @@ export function CartDrawer() {
                   : "O pagamento no site fica disponível para produtos com preço. Pelo WhatsApp combinamos valor, frete e prazo."}
               </p>
               {total != null && (
-                <Button className="btn-oe h-auto w-full" disabled={paying} onClick={payOnline}>
-                  {paying ? "Abrindo pagamento…" : "Pagar agora · Pix ou cartão"}
+                <Button className="btn-oe h-auto w-full" onClick={() => {
+                  setOpen(false);
+                  void navigate({ to: "/finalizar-compra" });
+                }}>
+                  Finalizar compra
                 </Button>
               )}
-              {payError && <p role="alert" className="text-xs text-destructive">{payError}</p>}
               {wa && (
                 <a href={wa} target="_blank" rel="noreferrer" className={`${total != null ? "btn-oe-outline" : "btn-oe"} w-full`}>Finalizar pedido no WhatsApp</a>
               )}

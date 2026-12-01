@@ -39,7 +39,7 @@ export const formatCep = (cep: string) => {
   return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
 };
 
-export const formatAddress = (a: Pick<Address, "street" | "number" | "complement" | "district" | "city" | "state" | "cep">) =>
+export const formatAddress = (a: Pick<z.input<typeof addressSchema>, "street" | "number" | "complement" | "district" | "city" | "state" | "cep">) =>
   `${a.street}, ${a.number}${a.complement ? ` — ${a.complement}` : ""} · ${a.district} · ${a.city}/${a.state} · CEP ${formatCep(a.cep)}`;
 
 /** Primeira mensagem de erro por campo, para mostrar no formulário. */

@@ -5,7 +5,6 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { addToCart, cartTotal, paymentLines, type CartItem } from "@/lib/cart-logic";
 import { addressSchema, customerSchema } from "@/lib/address";
 import type { ColorKey } from "@/data/products";
-import type { Json } from "@/integrations/supabase/types";
 
 const input = z.object({
   items: z
@@ -45,10 +44,10 @@ export const createCheckout = createServerFn({ method: "POST" })
       .from("orders")
       .insert({
         user_id: context.userId,
-        items: lines as unknown as Json,
+        items: lines.map((line) => ({ ...line })),
         total,
-        shipping_address: data.address as unknown as Json,
-        customer: { ...data.customer, email } as unknown as Json,
+        shipping_address: { ...data.address },
+        customer: { ...data.customer, email },
       })
       .select("id")
       .single();

@@ -1,5 +1,7 @@
 # OE Studio — revisão
 
+- [x] Corrigir importação antiga de pagamento, tipagem dos endereços salvos e contexto de login; verificar carrinho até o formulário de entrega.
+
 - [x] Corrigir títulos encobertos e navegação acessível.
 - [x] Completar os metadados das páginas.
 - [x] Conferir catálogo, produtos e menu em computador e celular.

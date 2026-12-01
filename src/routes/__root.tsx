@@ -17,6 +17,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { CartProvider } from "@/lib/cart";
 import { CartDrawer } from "@/components/site/CartDrawer";
+import { AuthProvider } from "@/lib/auth";
 
 function NotFoundComponent() {
   return (
@@ -105,6 +106,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AuthProvider>
       <CartProvider>
       <SiteHeader />
       <main>
@@ -114,6 +116,7 @@ function RootComponent() {
       <WhatsAppFloat />
       <CartDrawer />
       </CartProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

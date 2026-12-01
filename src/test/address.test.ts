@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressSchema, customerSchema } from "@/lib/address";
+import { addressSchema, customerSchema, formatAddress } from "@/lib/address";
 
 const valid = {
   recipient: "Maria Souza",
@@ -13,6 +13,10 @@ const valid = {
 };
 
 describe("Endereço de entrega", () => {
+  it("formata endereço salvo com estado recebido como texto", () => {
+    const saved = { ...valid, state: "SP", cep: "01310100" };
+    expect(formatAddress(saved)).toBe("Avenida Paulista, 1000 · Bela Vista · São Paulo/SP · CEP 01310-100");
+  });
   it("aceita um endereço completo e guarda o CEP só com números", () => {
     const r = addressSchema.parse(valid);
     expect(r.cep).toBe("01310100");

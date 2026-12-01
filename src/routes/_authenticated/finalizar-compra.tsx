@@ -45,11 +45,12 @@ function Checkout() {
     queryKey: ["checkout-data"],
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
+      if (!u.user) throw new Error("Entre na sua conta para continuar.");
       const [p, a] = await Promise.all([
-        supabase.from("profiles").select("full_name, phone").eq("id", u.user!.id).maybeSingle(),
+        supabase.from("profiles").select("full_name, phone").eq("id", u.user.id).maybeSingle(),
         supabase.from("addresses").select("*").order("is_default", { ascending: false }).order("created_at", { ascending: false }),
       ]);
-      return { userId: u.user!.id, email: u.user!.email ?? "", profile: p.data, addresses: a.data ?? [] };
+      return { userId: u.user.id, email: u.user.email ?? "", profile: p.data, addresses: a.data ?? [] };
     },
   });
 
