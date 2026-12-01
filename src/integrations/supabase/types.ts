@@ -29,6 +29,7 @@ export type Database = {
           street: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cep: string
           city: string
@@ -62,25 +63,26 @@ export type Database = {
       orders: {
         Row: {
           created_at: string
-          customer: Json
+          customer: NonNullable<Json>
           id: string
-          items: Json
+          items: NonNullable<Json>
           mp_payment_id: string | null
           mp_preference_id: string | null
-          shipping_address: Json
+          shipping_address: NonNullable<Json>
           status: string
           total: number
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          customer?: Json
+          customer?: NonNullable<Json>
           id?: string
-          items: Json
+          items: NonNullable<Json>
           mp_payment_id?: string | null
           mp_preference_id?: string | null
-          shipping_address: Json
+          shipping_address: NonNullable<Json>
           status?: string
           total: number
           updated_at?: string
@@ -88,12 +90,12 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          customer?: Json
+          customer?: NonNullable<Json>
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           mp_payment_id?: string | null
           mp_preference_id?: string | null
-          shipping_address?: Json
+          shipping_address?: NonNullable<Json>
           status?: string
           total?: number
           updated_at?: string
@@ -110,6 +112,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cpf?: string
           created_at?: string
