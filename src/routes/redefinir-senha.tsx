@@ -8,10 +8,10 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/redefinir-senha")({
   head: () => ({
     meta: [
-      { title: "Criar nova senha — OE Studio" },
-      { name: "description", content: "Crie uma nova senha para sua conta OE Studio." },
-      { property: "og:title", content: "Criar nova senha — OE Studio" },
-      { property: "og:description", content: "Recupere o acesso à sua conta OE Studio." },
+      { title: "Criar nova senha — PRimtZ" },
+      { name: "description", content: "Crie uma nova senha para sua conta PRimtZ." },
+      { property: "og:title", content: "Criar nova senha — PRimtZ" },
+      { property: "og:description", content: "Recupere o acesso à sua conta PRimtZ." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

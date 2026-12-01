@@ -1,5 +1,5 @@
 // ============================================================================
-// Catálogo da OE Studio — ÚNICO lugar para cadastrar produtos, categorias e cores.
+// Catálogo da PRimtZ — ÚNICO lugar para cadastrar produtos, categorias e cores.
 //
 // • Novo produto: copie um bloco da lista `products` e edite os campos.
 // • Nova categoria: adicione uma linha em `categories` (ela aparece no menu de

@@ -5,10 +5,10 @@ import { ChannelsSection } from "@/components/site/ChannelsSection";
 export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
-      { title: "Contato — OE Studio" },
-      { name: "description", content: "Fale com a OE Studio sobre produtos e peças personalizadas em impressão 3D." },
-      { property: "og:title", content: "Contato — OE Studio" },
-      { property: "og:description", content: "Converse com a OE Studio sobre produtos e personalizados." },
+      { title: "Contato — PRimtZ" },
+      { name: "description", content: "Fale com a PRimtZ sobre produtos e presentes personalizados." },
+      { property: "og:title", content: "Contato — PRimtZ" },
+      { property: "og:description", content: "Converse com a PRimtZ sobre produtos e personalizados." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

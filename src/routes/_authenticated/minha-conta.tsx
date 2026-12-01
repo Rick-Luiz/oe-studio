@@ -15,10 +15,10 @@ import { useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/_authenticated/minha-conta")({
   head: () => ({
     meta: [
-      { title: "Minha conta — OE Studio" },
-      { name: "description", content: "Seus pedidos, dados e endereços na OE Studio." },
-      { property: "og:title", content: "Minha conta — OE Studio" },
-      { property: "og:description", content: "Acompanhe seus pedidos na OE Studio." },
+      { title: "Minha conta — PRimtZ" },
+      { name: "description", content: "Seus pedidos, dados e endereços na PRimtZ." },
+      { property: "og:title", content: "Minha conta — PRimtZ" },
+      { property: "og:description", content: "Acompanhe seus pedidos na PRimtZ." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

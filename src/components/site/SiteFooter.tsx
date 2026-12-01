@@ -1,3 +1,4 @@
+import logo from "@/assets/primtz-logo.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { brand, whatsappLink } from "@/config/brand";
 import { categories } from "@/data/products";
@@ -11,12 +12,12 @@ export function SiteFooter() {
   ].filter((c) => c.href);
 
   return (
-    <footer className="mt-32 border-t border-border bg-ink text-ink-foreground">
+    <footer className="mt-20 border-t border-border bg-ink text-ink-foreground">
       <div className="container-oe grid gap-14 py-20 md:grid-cols-4">
         <div className="md:col-span-2">
-          <p className="font-display text-4xl font-bold">OE Studio <span className="text-primary">3D</span></p>
+          <img src={logo.url} alt="PRimtZ" className="h-24 w-36 rounded-md bg-logo-surface object-contain" />
           <p className="mt-4 max-w-sm text-sm opacity-70">
-            Objetos autorais criados e fabricados por nós, camada por camada, com impressão 3D.
+            Decoração, acessórios e presentes para deixar o seu dia a dia com a sua cara.
           </p>
         </div>
         <div>
@@ -46,7 +47,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container-oe border-t border-ink-foreground/15 py-6 text-xs opacity-60">
-        © {new Date().getFullYear()} OE Studio. Fabricado no Brasil.
+        © {new Date().getFullYear()} PRimtZ. Fabricado no Brasil.
       </div>
     </footer>
   );

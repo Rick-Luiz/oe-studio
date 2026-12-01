@@ -9,7 +9,7 @@ export function ChannelsSection() {
   return (
     <section className="container-oe mt-32">
       <p className="eyebrow">Onde encontrar</p>
-      <h2 className="mt-4 max-w-2xl text-4xl md:text-5xl">Acompanhe a OE Studio e compre nos nossos canais.</h2>
+      <h2 className="mt-4 max-w-2xl text-4xl md:text-5xl">Acompanhe a PRimtZ e compre nos nossos canais.</h2>
       <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-3">
         {items.map((i) => {
           const inner = (

@@ -44,7 +44,7 @@ export function orderMessage(items: CartItem[]): string {
   });
   const total = cartTotal(items);
   return [
-    "Olá, OE Studio! Quero fazer este pedido:",
+    "Olá, PRimtZ! Quero fazer este pedido:",
     ...lines,
     total != null ? `Total: ${formatPrice(total)}` : "Pode me informar o valor total e o frete?",
   ].join("\n");

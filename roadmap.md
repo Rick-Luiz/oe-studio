@@ -1,4 +1,4 @@
-# OE Studio — revisão
+# PRimtZ — revisão
 
 - [x] Corrigir importação antiga de pagamento, tipagem dos endereços salvos e contexto de login; verificar carrinho até o formulário de entrega.
 
@@ -9,7 +9,9 @@
 - [x] Carrinho com pedido pelo WhatsApp e número configurado.
 - [ ] Links reais, contatos, preços e fotos próprias: aguardam envio pelo usuário.
 ## Loja profissional (pedido novo)
-- [ ] Visual único de loja de verdade, inspirado em neo3dprint.com.br (sem grades, sem cara "tecnológica").
-- [ ] Tirar menções a impressão 3D; manter só material e tamanho na ficha do produto.
+- [x] Visual único de loja de verdade, inspirado em neo3dprint.com.br (sem grades, sem cara "tecnológica").
+- [x] Tirar menções a impressão 3D; manter só material e tamanho na ficha do produto.
 - [ ] Login de clientes (conta, entrar, sair).
 - [ ] Na compra: exigir login e pedir endereço de entrega.
+
+- [x] Aplicar nome PRimtZ, logo enviada, favicon e paleta azul-marinho/ciano/magenta; preservar catálogo, login e carrinho.

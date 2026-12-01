@@ -17,10 +17,10 @@ export const Route = createFileRoute("/pedido")({
   }),
   head: () => ({
     meta: [
-      { title: "Seu pedido — OE Studio" },
-      { name: "description", content: "Acompanhe o status do pagamento do seu pedido na OE Studio." },
-      { property: "og:title", content: "Seu pedido — OE Studio" },
-      { property: "og:description", content: "Status do pagamento do seu pedido na OE Studio." },
+      { title: "Seu pedido — PRimtZ" },
+      { name: "description", content: "Acompanhe o status do pagamento do seu pedido na PRimtZ." },
+      { property: "og:title", content: "Seu pedido — PRimtZ" },
+      { property: "og:description", content: "Status do pagamento do seu pedido na PRimtZ." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -54,7 +54,7 @@ function PedidoPage() {
 
   const copy = COPY[status];
   const code = pedido?.slice(0, 8).toUpperCase();
-  const wa = whatsappLink(`Olá, OE Studio! Fiz o pedido nº ${code ?? ""} pelo site.`);
+  const wa = whatsappLink(`Olá, PRimtZ! Fiz o pedido nº ${code ?? ""} pelo site.`);
 
   return (
     <section className="container-oe flex min-h-[60vh] flex-col items-start justify-center py-24">

@@ -13,10 +13,10 @@ export const Route = createFileRoute("/produtos")({
   },
   head: () => ({
     meta: [
-      { title: "Produtos — OE Studio" },
-      { name: "description", content: "Catálogo de objetos em impressão 3D: decoração, organização, acessórios e personalizados." },
-      { property: "og:title", content: "Produtos — OE Studio" },
-      { property: "og:description", content: "Explore o catálogo completo da OE Studio." },
+      { title: "Produtos — PRimtZ" },
+      { name: "description", content: "Catálogo de produtos: decoração, organização, acessórios e personalizados." },
+      { property: "og:title", content: "Produtos — PRimtZ" },
+      { property: "og:description", content: "Explore o catálogo completo da PRimtZ." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -33,7 +33,7 @@ function Produtos() {
   }, [categoria, q]);
 
   const pill = (active: boolean) =>
-    `rounded-sm border px-4 py-2 font-mono text-xs uppercase transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary hover:text-primary"}`;
+    `rounded-sm border px-4 py-2 font-sans text-sm transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary hover:text-primary"}`;
 
   return (
     <section className="container-oe pt-16">
@@ -64,7 +64,7 @@ function Produtos() {
       {list.length === 0 ? (
         <p className="py-24 text-center text-muted-foreground">Nenhum produto encontrado.</p>
       ) : (
-        <div className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {list.map((p) => <ProductCard key={p.slug} product={p} />)}
         </div>
       )}

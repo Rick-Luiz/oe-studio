@@ -8,7 +8,7 @@ export function ProductCard({ product }: { product: Product }) {
   const price = displayPrice(product);
   return (
     <Link to="/produto/$slug" params={{ slug: product.slug }} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted">
+      <div className="relative aspect-square overflow-hidden rounded-md bg-muted">
         <img
           src={product.images[0]}
           alt={product.name}
@@ -22,10 +22,9 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
           <p className="eyebrow">{categoryName(product.category)}</p>
-          <h3 className="mt-2 text-2xl">{product.name}</h3>
-          <p className="mt-2 text-sm text-muted-foreground">{product.shortDescription}</p>
+          <h3 className="mt-2 text-lg">{product.name}</h3>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {price && <p className="text-sm">{price}</p>}
+            {price && <p className="text-lg font-bold text-foreground">{price}</p>}
             <ColorDots colors={productColors(product)} />
           </div>
         </div>

@@ -28,14 +28,14 @@ export const Route = createFileRoute("/produto/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.product.name} — OE Studio` },
+          { title: `${loaderData.product.name} — PRimtZ` },
           { name: "description", content: loaderData.product.shortDescription },
-          { property: "og:title", content: `${loaderData.product.name} — OE Studio` },
+          { property: "og:title", content: `${loaderData.product.name} — PRimtZ` },
           { property: "og:description", content: loaderData.product.shortDescription },
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
         ]
-      : [{ title: "Produto não encontrado — OE Studio" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Produto não encontrado — PRimtZ" }, { name: "robots", content: "noindex" }],
   }),
   component: ProductPage,
 });
@@ -58,7 +58,7 @@ function ProductView({ product }: { product: Product }) {
   const links = buyLinks(product);
   const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 3);
   const wa = whatsappLink(
-    `Olá, OE Studio! Tenho interesse no produto ${product.name}${selectedColor ? ` na cor ${selectedColor.name}` : ""}.`,
+    `Olá, PRimtZ! Tenho interesse no produto ${product.name}${selectedColor ? ` na cor ${selectedColor.name}` : ""}.`,
   );
   const image = active >= 0 ? (product.images[active] ?? product.images[0]) : imageForColor(product, color);
   const hasColorPhoto = Boolean(color && product.colorImages?.[color]);

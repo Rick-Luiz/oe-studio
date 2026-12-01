@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, X, UserRound } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CartButton } from "@/components/site/CartDrawer";
+import logo from "@/assets/primtz-logo.png.asset.json";
 
 const nav = [
   { to: "/", label: "Início" },
@@ -15,10 +16,9 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="container-oe flex h-18 items-center justify-between py-5">
-        <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-sm bg-primary font-display text-lg font-bold text-primary-foreground">OE</span>
-          <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Studio <span className="text-primary">3D</span></span>
+      <div className="container-oe flex h-24 items-center justify-between">
+        <Link to="/" aria-label="PRimtZ — início" onClick={() => setOpen(false)}>
+          <img src={logo.url} alt="PRimtZ" width={96} height={86} className="h-20 w-24 object-contain" />
         </Link>
         <nav aria-label="Navegação principal" className="ml-auto mr-6 hidden items-center gap-10 md:flex">
           {nav.map((n) => (
@@ -34,6 +34,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2 md:gap-6">
+        <Button variant="ghost" size="icon" asChild><Link to="/minha-conta" aria-label="Minha conta"><UserRound className="h-5 w-5" /></Link></Button>
         <CartButton />
         <Button
           variant="ghost"

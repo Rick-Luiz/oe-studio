@@ -16,10 +16,10 @@ export const Route = createFileRoute("/entrar")({
     typeof s["redirect"] === "string" ? { redirect: s["redirect"] } : {},
   head: () => ({
     meta: [
-      { title: "Entrar ou criar conta — OE Studio" },
-      { name: "description", content: "Acesse sua conta OE Studio para comprar, salvar endereços e acompanhar seus pedidos." },
-      { property: "og:title", content: "Entrar ou criar conta — OE Studio" },
-      { property: "og:description", content: "Sua conta OE Studio: compras, endereços e pedidos em um só lugar." },
+      { title: "Entrar ou criar conta — PRimtZ" },
+      { name: "description", content: "Acesse sua conta PRimtZ para comprar, salvar endereços e acompanhar seus pedidos." },
+      { property: "og:title", content: "Entrar ou criar conta — PRimtZ" },
+      { property: "og:description", content: "Sua conta PRimtZ: compras, endereços e pedidos em um só lugar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

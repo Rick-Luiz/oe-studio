@@ -18,9 +18,9 @@ import { whatsappLink } from "@/config/brand";
 export const Route = createFileRoute("/_authenticated/finalizar-compra")({
   head: () => ({
     meta: [
-      { title: "Finalizar compra — OE Studio" },
+      { title: "Finalizar compra — PRimtZ" },
       { name: "description", content: "Informe seus dados e endereço de entrega e pague com segurança." },
-      { property: "og:title", content: "Finalizar compra — OE Studio" },
+      { property: "og:title", content: "Finalizar compra — PRimtZ" },
       { property: "og:description", content: "Pagamento seguro com Pix, cartão ou boleto." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -189,7 +189,7 @@ function Checkout() {
               <Lock className="h-4 w-4" /> {busy ? "Abrindo pagamento…" : "Ir para o pagamento"}
             </Button>
           ) : (
-            <a href={whatsappLink("Olá, OE Studio! Quero finalizar meu pedido.")} target="_blank" rel="noreferrer" className="btn-oe mt-6 w-full">Finalizar pelo WhatsApp</a>
+            <a href={whatsappLink("Olá, PRimtZ! Quero finalizar meu pedido.")} target="_blank" rel="noreferrer" className="btn-oe mt-6 w-full">Finalizar pelo WhatsApp</a>
           )}
           {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
           <p className="mt-4 text-center text-xs text-muted-foreground">Pagamento processado pelo Mercado Pago. Não guardamos dados do seu cartão.</p>
