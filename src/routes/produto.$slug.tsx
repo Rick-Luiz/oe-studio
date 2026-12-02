@@ -118,13 +118,13 @@ function ProductView({ product }: { product: Product }) {
             )}
 
             <div className="mt-10 flex flex-col gap-3">
-              <Button
+              {product.inquiryOnly ? <Button asChild className="h-auto py-4"><a href={wa} target="_blank" rel="noreferrer">Consultar encomenda no WhatsApp</a></Button> : <Button
                 className="btn-oe h-auto"
                 disabled={colors.length > 0 && !selectedColor}
                 onClick={() => add(product.slug, selectedColor?.key ?? null)}
               >
                 {colors.length > 0 && !selectedColor ? "Escolha uma cor" : "Adicionar ao carrinho"}
-              </Button>
+              </Button>}
               {links.map((l) => (
                 <a key={l.channel} href={l.href} target="_blank" rel="noreferrer" className="btn-oe-outline">
                   {l.label}

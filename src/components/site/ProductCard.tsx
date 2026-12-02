@@ -30,7 +30,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         <ArrowUpRight className="mt-6 h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
       </div>
-      <span className="mt-4 inline-block text-sm link-underline">Ver produto</span>
+      <span className="mt-4 inline-block text-sm link-underline">{product.inquiryOnly ? "Consultar encomenda" : "Ver produto"}</span>
     </Link>
   );
 }

@@ -11,12 +11,18 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as BonecosRouteImport } from './routes/bonecos'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as MokisRouteImport } from './routes/mokis'
 import { Route as PedidoRouteImport } from './routes/pedido'
+import { Route as PersonalizadosRouteImport } from './routes/personalizados'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
+import { Route as ReligiososRouteImport } from './routes/religiosos'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as SuaIdeiaRouteImport } from './routes/sua-ideia'
+import { Route as UtilitariosRouteImport } from './routes/utilitarios'
 import { Route as AuthenticatedFinalizarCompraRouteImport } from './routes/_authenticated/finalizar-compra'
 import { Route as AuthenticatedMinhaContaRouteImport } from './routes/_authenticated/minha-conta'
 import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
@@ -31,6 +37,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BonecosRoute = BonecosRouteImport.update({
+  id: '/bonecos',
+  path: '/bonecos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
@@ -41,9 +52,19 @@ const EntrarRoute = EntrarRouteImport.update({
   path: '/entrar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MokisRoute = MokisRouteImport.update({
+  id: '/mokis',
+  path: '/mokis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PedidoRoute = PedidoRouteImport.update({
   id: '/pedido',
   path: '/pedido',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonalizadosRoute = PersonalizadosRouteImport.update({
+  id: '/personalizados',
+  path: '/personalizados',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdutosRoute = ProdutosRouteImport.update({
@@ -56,9 +77,24 @@ const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
   path: '/redefinir-senha',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReligiososRoute = ReligiososRouteImport.update({
+  id: '/religiosos',
+  path: '/religiosos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuaIdeiaRoute = SuaIdeiaRouteImport.update({
+  id: '/sua-ideia',
+  path: '/sua-ideia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UtilitariosRoute = UtilitariosRouteImport.update({
+  id: '/utilitarios',
+  path: '/utilitarios',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedFinalizarCompraRoute =
@@ -85,12 +121,18 @@ const ApiPublicMercadopagoRoute = ApiPublicMercadopagoRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bonecos': typeof BonecosRoute
   '/contato': typeof ContatoRoute
   '/entrar': typeof EntrarRoute
+  '/mokis': typeof MokisRoute
   '/pedido': typeof PedidoRoute
+  '/personalizados': typeof PersonalizadosRoute
   '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/religiosos': typeof ReligiososRoute
   '/sobre': typeof SobreRoute
+  '/sua-ideia': typeof SuaIdeiaRoute
+  '/utilitarios': typeof UtilitariosRoute
   '/finalizar-compra': typeof AuthenticatedFinalizarCompraRoute
   '/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/produto/$slug': typeof ProdutoSlugRoute
@@ -98,12 +140,18 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bonecos': typeof BonecosRoute
   '/contato': typeof ContatoRoute
   '/entrar': typeof EntrarRoute
+  '/mokis': typeof MokisRoute
   '/pedido': typeof PedidoRoute
+  '/personalizados': typeof PersonalizadosRoute
   '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/religiosos': typeof ReligiososRoute
   '/sobre': typeof SobreRoute
+  '/sua-ideia': typeof SuaIdeiaRoute
+  '/utilitarios': typeof UtilitariosRoute
   '/finalizar-compra': typeof AuthenticatedFinalizarCompraRoute
   '/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/produto/$slug': typeof ProdutoSlugRoute
@@ -113,12 +161,18 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/bonecos': typeof BonecosRoute
   '/contato': typeof ContatoRoute
   '/entrar': typeof EntrarRoute
+  '/mokis': typeof MokisRoute
   '/pedido': typeof PedidoRoute
+  '/personalizados': typeof PersonalizadosRoute
   '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/religiosos': typeof ReligiososRoute
   '/sobre': typeof SobreRoute
+  '/sua-ideia': typeof SuaIdeiaRoute
+  '/utilitarios': typeof UtilitariosRoute
   '/_authenticated/finalizar-compra': typeof AuthenticatedFinalizarCompraRoute
   '/_authenticated/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/produto/$slug': typeof ProdutoSlugRoute
@@ -128,12 +182,18 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bonecos'
     | '/contato'
     | '/entrar'
+    | '/mokis'
     | '/pedido'
+    | '/personalizados'
     | '/produtos'
     | '/redefinir-senha'
+    | '/religiosos'
     | '/sobre'
+    | '/sua-ideia'
+    | '/utilitarios'
     | '/finalizar-compra'
     | '/minha-conta'
     | '/produto/$slug'
@@ -141,12 +201,18 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bonecos'
     | '/contato'
     | '/entrar'
+    | '/mokis'
     | '/pedido'
+    | '/personalizados'
     | '/produtos'
     | '/redefinir-senha'
+    | '/religiosos'
     | '/sobre'
+    | '/sua-ideia'
+    | '/utilitarios'
     | '/finalizar-compra'
     | '/minha-conta'
     | '/produto/$slug'
@@ -155,12 +221,18 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/bonecos'
     | '/contato'
     | '/entrar'
+    | '/mokis'
     | '/pedido'
+    | '/personalizados'
     | '/produtos'
     | '/redefinir-senha'
+    | '/religiosos'
     | '/sobre'
+    | '/sua-ideia'
+    | '/utilitarios'
     | '/_authenticated/finalizar-compra'
     | '/_authenticated/minha-conta'
     | '/produto/$slug'
@@ -170,12 +242,18 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  BonecosRoute: typeof BonecosRoute
   ContatoRoute: typeof ContatoRoute
   EntrarRoute: typeof EntrarRoute
+  MokisRoute: typeof MokisRoute
   PedidoRoute: typeof PedidoRoute
+  PersonalizadosRoute: typeof PersonalizadosRoute
   ProdutosRoute: typeof ProdutosRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
+  ReligiososRoute: typeof ReligiososRoute
   SobreRoute: typeof SobreRoute
+  SuaIdeiaRoute: typeof SuaIdeiaRoute
+  UtilitariosRoute: typeof UtilitariosRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
   ApiPublicMercadopagoRoute: typeof ApiPublicMercadopagoRoute
 }
@@ -196,6 +274,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bonecos': {
+      id: '/bonecos'
+      path: '/bonecos'
+      fullPath: '/bonecos'
+      preLoaderRoute: typeof BonecosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contato': {
       id: '/contato'
       path: '/contato'
@@ -210,11 +295,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntrarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mokis': {
+      id: '/mokis'
+      path: '/mokis'
+      fullPath: '/mokis'
+      preLoaderRoute: typeof MokisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pedido': {
       id: '/pedido'
       path: '/pedido'
       fullPath: '/pedido'
       preLoaderRoute: typeof PedidoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personalizados': {
+      id: '/personalizados'
+      path: '/personalizados'
+      fullPath: '/personalizados'
+      preLoaderRoute: typeof PersonalizadosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produtos': {
@@ -231,11 +330,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RedefinirSenhaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/religiosos': {
+      id: '/religiosos'
+      path: '/religiosos'
+      fullPath: '/religiosos'
+      preLoaderRoute: typeof ReligiososRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sobre': {
       id: '/sobre'
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sua-ideia': {
+      id: '/sua-ideia'
+      path: '/sua-ideia'
+      fullPath: '/sua-ideia'
+      preLoaderRoute: typeof SuaIdeiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/utilitarios': {
+      id: '/utilitarios'
+      path: '/utilitarios'
+      fullPath: '/utilitarios'
+      preLoaderRoute: typeof UtilitariosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/finalizar-compra': {
@@ -285,12 +405,18 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  BonecosRoute: BonecosRoute,
   ContatoRoute: ContatoRoute,
   EntrarRoute: EntrarRoute,
+  MokisRoute: MokisRoute,
   PedidoRoute: PedidoRoute,
+  PersonalizadosRoute: PersonalizadosRoute,
   ProdutosRoute: ProdutosRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
+  ReligiososRoute: ReligiososRoute,
   SobreRoute: SobreRoute,
+  SuaIdeiaRoute: SuaIdeiaRoute,
+  UtilitariosRoute: UtilitariosRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
   ApiPublicMercadopagoRoute: ApiPublicMercadopagoRoute,
 }

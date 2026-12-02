@@ -23,8 +23,20 @@ import dragaoAreia from "@/assets/p-dragao-areia.jpg";
 import cachepo from "@/assets/p-cachepo.jpg";
 import suporteCelular from "@/assets/p-suporte-celular.jpg";
 
+import mokiAzul from "@/assets/moki-azul.webp.asset.json";
+import mokiRosa from "@/assets/moki-rosa.webp.asset.json";
+import mokiDragao from "@/assets/moki-dragao.webp.asset.json";
+import mokisColecao from "@/assets/mokis-colecao.webp.asset.json";
+import luminariaDragao from "@/assets/luminaria-dragao.webp.asset.json";
+import bonecoTorcedor from "@/assets/boneco-torcedor.webp.asset.json";
+import imagemDevocional from "@/assets/imagem-devocional.webp.asset.json";
+
 /* ---------------------------------- Categorias ---------------------------------- */
 export const categories = [
+  { slug: "mokis", name: "Mokis" },
+  { slug: "utilitarios", name: "Utilitários" },
+  { slug: "bonecos", name: "Bonecos" },
+  { slug: "religiosos", name: "Religiosos" },
   { slug: "decoracao", name: "Decoração" },
   { slug: "organizacao", name: "Organização" },
   { slug: "acessorios", name: "Acessórios" },
@@ -73,6 +85,10 @@ export interface Product {
   shopeeUrl?: string;
   /** Link do anúncio deste produto na TikTok Shop. */
   tiktokUrl?: string;
+  mercadoLivreUrl?: string;
+  /** Conceito sob consulta, sem compra direta. */
+  inquiryOnly?: boolean;
+  mokiMode?: "random" | "chosen";
   /** Exibir na seção "Produtos em destaque" da página inicial. */
   featured?: boolean;
   /** Produto de demonstração. Remova ao cadastrar o produto real. */
@@ -80,7 +96,34 @@ export interface Product {
 }
 
 /* ----------------------------------- Catálogo ----------------------------------- */
+export const mokiPrices = { random: 20, chosen: 40 } as const;
+export const mokiCover = mokisColecao.url;
+
+/** As seis linhas principais; categorias antigas continuam disponíveis no catálogo. */
+export const collections = [
+  { slug: "mokis", path: "/mokis", name: "Mokis", description: "Monstrinhos em ovos para quebrar, descobrir e colecionar.", image: mokiCover },
+  { slug: "utilitarios", path: "/utilitarios", name: "Utilitários", description: "Suportes, organizadores e pequenas soluções para o dia a dia.", image: suporteCelular },
+  { slug: "bonecos", path: "/bonecos", name: "Bonecos", description: "Action figures, torcedores e personagens cheios de personalidade.", image: bonecoTorcedor.url },
+  { slug: "personalizados", path: "/personalizados", name: "Personalizados", description: "Lembrancinhas, presentes e encomendas com a sua identidade.", image: chaveiro },
+  { slug: "religiosos", path: "/religiosos", name: "Religiosos", description: "Imagens e peças de devoção para presentear e acolher.", image: imagemDevocional.url },
+  { slug: "sua-ideia", path: "/sua-ideia", name: "Sua ideia", description: "Conte o que você imaginou. Vamos criar juntos.", image: luminariaDragao.url },
+] as const;
+export type CollectionSlug = (typeof collections)[number]["slug"];
+
+export const customIdeas = [
+  { name: "Para sua empresa", description: "Chaveiros com a logo, brindes e presentes para funcionários." },
+  { name: "Para celebrar", description: "Lembrancinhas, porta-retratos temáticos e chaveiros de bailarina para aniversários." },
+  { name: "Uma miniatura de você", description: "Bonecos de pessoas reais em versão estilizada ou realista, feitos sob encomenda." },
+];
+
 export const products: Product[] = [
+  { slug: "moki-aleatorio", name: "Moki — Ovo Surpresa", shortDescription: "Quebre o ovo e descubra seu novo monstrinho.", description: "Um ovo para quebrar e revelar um Moki aleatório. Você recebe um monstrinho da coleção, sem escolher o modelo. Podem vir repetidos em compras de mais de um ovo. Imagens de conceito: modelos e acabamento finais serão confirmados antes do envio.", category: "mokis", material: "", dimensions: "", colors: [], images: [mokiCover], price: mokiPrices.random, mokiMode: "random", example: true },
+  { slug: "moki-azul", name: "Moki Azul — Escolhido", shortDescription: "O pequeno monstrinho azul para sua coleção.", description: "Escolha o Moki Azul e receba este modelo dentro de um ovo para quebrar. Imagem de conceito; desenho e acabamento finais serão confirmados antes do envio.", category: "mokis", material: "", dimensions: "", colors: [], images: [mokiAzul.url], price: mokiPrices.chosen, mokiMode: "chosen", example: true },
+  { slug: "moki-rosa", name: "Moki Rosa — Escolhido", shortDescription: "Um monstrinho rosa cheio de personalidade.", description: "Escolha o Moki Rosa e receba este modelo dentro de um ovo para quebrar. Imagem de conceito; desenho e acabamento finais serão confirmados antes do envio.", category: "mokis", material: "", dimensions: "", colors: [], images: [mokiRosa.url], price: mokiPrices.chosen, mokiMode: "chosen", example: true },
+  { slug: "moki-dragao", name: "Moki Dragão — Escolhido", shortDescription: "Pequenas asas. Uma grande personalidade.", description: "Escolha o Moki Dragão e receba este modelo dentro de um ovo para quebrar. Imagem de conceito; desenho e acabamento finais serão confirmados antes do envio.", category: "mokis", material: "", dimensions: "", colors: [], images: [mokiDragao.url], price: mokiPrices.chosen, mokiMode: "chosen", example: true },
+  { slug: "luminaria-bafo-de-dragao", name: "Luminária Bafo de Dragão", shortDescription: "Um dragão e uma chama que ilumina o ambiente.", description: "Uma luminária escultural com o dragão no alto e a luz dentro do seu bafo de fogo. Conceito ilustrativo para encomenda: tamanho, acabamento, iluminação e valor são combinados pelo WhatsApp.", category: "decoracao", material: "", dimensions: "", colors: [], images: [luminariaDragao.url], inquiryOnly: true, example: true },
+  { slug: "boneco-torcedor", name: "Action Figure Torcedor", shortDescription: "Seu time, sua paixão, seu personagem.", description: "Boneco de torcedor em estilo musculoso, com uniforme e detalhes sob consulta. Imagem ilustrativa de um conceito original. Também recebemos ideias de personagens de anime e desenhos; a viabilidade é avaliada antes da encomenda.", category: "bonecos", material: "", dimensions: "", colors: [], images: [bonecoTorcedor.url], inquiryOnly: true, example: true },
+  { slug: "imagem-nossa-senhora", name: "Imagem de Nossa Senhora", shortDescription: "Uma peça de devoção para um lugar especial.", description: "Imagem devocional de Nossa Senhora, com acabamento e tamanho sob consulta. A vela da imagem é apenas decorativa e não acompanha a peça. Imagem de conceito, não é fotografia do produto final.", category: "religiosos", material: "", dimensions: "", colors: [], images: [imagemDevocional.url], inquiryOnly: true, example: true },
   {
     slug: "vaso-organico",
     name: "Vaso Orgânico",
@@ -268,13 +311,14 @@ const isWebLink = (href?: string): href is string => {
   }
 };
 
-export type BuyLink = { channel: "shopee" | "tiktok"; label: string; href: string };
+export type BuyLink = { channel: "shopee" | "tiktok" | "mercadolivre"; label: string; href: string };
 
 /** Botões de compra do produto: apenas marketplaces com link válido cadastrado. */
-export const buyLinks = (p: Pick<Product, "shopeeUrl" | "tiktokUrl">): BuyLink[] => {
+export const buyLinks = (p: Pick<Product, "shopeeUrl" | "tiktokUrl" | "mercadoLivreUrl">): BuyLink[] => {
   const links: BuyLink[] = [];
   if (isWebLink(p.shopeeUrl)) links.push({ channel: "shopee", label: "Comprar na Shopee", href: p.shopeeUrl });
   if (isWebLink(p.tiktokUrl)) links.push({ channel: "tiktok", label: "Comprar na TikTok Shop", href: p.tiktokUrl });
+  if (isWebLink(p.mercadoLivreUrl)) links.push({ channel: "mercadolivre", label: "Comprar no Mercado Livre", href: p.mercadoLivreUrl });
   return links;
 };
 
@@ -301,3 +345,9 @@ export const matchesSearch = (p: Product, term: string) => {
   ].join(" ");
   return normalize(haystack).includes(t);
 };
+
+/** Produtos por linha, mantendo a decoração existente no catálogo geral. */
+export const matchesCategory = (p: Product, slug: string) => p.category === slug || (slug === "utilitarios" && (p.category === "organizacao" || p.category === "acessorios"));
+export const collectionProducts = (slug: CollectionSlug) => products.filter((p) => matchesCategory(p, slug));
+export const chosenMokis = () => products.filter((p) => p.mokiMode === "chosen");
+export const randomMoki = () => products.find((p) => p.mokiMode === "random");

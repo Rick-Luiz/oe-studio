@@ -9,6 +9,7 @@ export const brand = {
   instagram: "",
   shopee: "",
   tiktokShop: "",
+  mercadoLivre: "",
 };
 
 export function whatsappLink(message = "Olá, PRimtZ! Gostaria de saber mais.") {

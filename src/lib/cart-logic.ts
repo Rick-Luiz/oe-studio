@@ -7,7 +7,7 @@ const sameLine = (a: CartItem, slug: string, color: ColorKey | null) => a.slug =
 
 export function addToCart(items: CartItem[], slug: string, color: ColorKey | null, qty = 1): CartItem[] {
   const product = getProduct(slug);
-  if (!product) return items;
+  if (!product || product.inquiryOnly) return items;
   // Só aceita cores cadastradas para o produto.
   if (color && !product.colors.includes(color)) return items;
   if (!color && product.colors.length > 0) return items;
@@ -73,14 +73,17 @@ export type PaymentLine = { id: string; title: string; quantity: number; unit_pr
 /** Itens para pagamento online, ou null se o carrinho estiver vazio ou algum item não tiver preço. */
 export function paymentLines(items: CartItem[]): PaymentLine[] | null {
   if (items.length === 0 || cartTotal(items) == null) return null;
-  return items.map((i) => {
-    const p = getProduct(i.slug)!;
-    return {
+  const lines: PaymentLine[] = [];
+  for (const i of items) {
+    const p = getProduct(i.slug);
+    if (!p || p.price == null || p.inquiryOnly) return null;
+    lines.push({
       id: i.color ? `${p.slug}-${i.color}` : p.slug,
       title: i.color ? `${p.name} — ${colors[i.color].name}` : p.name,
       quantity: i.qty,
-      unit_price: p.price!,
+      unit_price: p.price,
       currency_id: "BRL",
-    };
-  });
+    });
+  }
+  return lines;
 }

@@ -34,3 +34,7 @@ use the editor.
 - Keep catalog entries, categories and the color registry in the browser-safe static product module, with display logic (price, buy links, specs, search) as helpers there, so adding a product never touches components; render product links with TanStack Router; the cart (client-side, persisted locally) checks out via Mercado Pago Checkout Pro from a server function that re-prices items from the catalog (token in the MERCADOPAGO_ACCESS_TOKEN secret), with WhatsApp as fallback; the site never handles card data itself.
 - Use the shared Button for action controls and semantic CSS tokens for styling, so accessibility and theming remain consistent.
 - Mount AuthProvider inside QueryClientProvider at the root and send the cart to the protected checkout route, so login and delivery details precede payment.
+
+- Represent random and individually chosen Mokis as separate catalog products with shared price constants, so the existing cart and server-side repricing preserve the exact purchase mode without assigning a random model in the browser.
+- Keep collection descriptions and examples in the static catalog, render collection pages with shared components, and use dedicated content routes so each product line has a direct URL and its own metadata.
+- Concept products marked inquiryOnly cannot enter the cart; inquiries use the official WhatsApp until a real offer is configured.

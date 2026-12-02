@@ -1,31 +1,27 @@
 import { brand } from "@/config/brand";
+import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function ChannelsSection() {
   const items = [
-    { label: "Comprar pela Shopee", text: "Nossa vitrine oficial na Shopee.", href: brand.shopee },
-    { label: "Conhecer nossa TikTok Shop", text: "Produtos e bastidores em vídeo.", href: brand.tiktokShop },
-    { label: "Seguir no Instagram", text: "Novidades, processos e lançamentos.", href: brand.instagram },
+    { label: "Shopee", href: brand.shopee },
+    { label: "TikTok Shop", href: brand.tiktokShop },
+    { label: "Mercado Livre", href: brand.mercadoLivre },
   ];
   return (
-    <section className="container-oe mt-32">
+    <section className="container-oe mt-14 border-t border-border pt-10" aria-labelledby="channels-title">
       <p className="eyebrow">Onde encontrar</p>
-      <h2 className="mt-4 max-w-2xl text-4xl md:text-5xl">Acompanhe a PRimtZ e compre nos nossos canais.</h2>
-      <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-3">
+      <h2 id="channels-title" className="mt-3 max-w-2xl text-3xl">PRimtZ nas suas lojas favoritas</h2>
+      <div className="mt-7 grid gap-5 md:grid-cols-3">
         {items.map((i) => {
           const inner = (
             <>
-              <p className="font-display text-2xl">{i.label}</p>
-              <p className="mt-3 text-sm text-muted-foreground">{i.text}</p>
-              <p className="mt-10 text-xs eyebrow">{i.href ? "Acessar →" : "Em breve"}</p>
+              <ShoppingBag className="h-5 w-5 text-primary" />
+              <h3 className="mt-3 text-xl">{i.label}</h3>
+              {i.href ? <Button asChild variant="link" className="mt-3 px-0"><a href={i.href} target="_blank" rel="noreferrer">Visitar nossa loja <ArrowUpRight /></a></Button> : <p className="mt-3 text-sm text-muted-foreground">Em breve</p>}
             </>
           );
-          return i.href ? (
-            <a key={i.label} href={i.href} target="_blank" rel="noreferrer" className="bg-card p-10 transition-colors hover:bg-secondary">
-              {inner}
-            </a>
-          ) : (
-            <div key={i.label} className="bg-card p-10">{inner}</div>
-          );
+          return <div key={i.label} className="border-t-2 border-primary bg-secondary p-6">{inner}</div>;
         })}
       </div>
     </section>

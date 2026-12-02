@@ -11,14 +11,15 @@
 ## Loja profissional (pedido novo)
 - [x] Visual único de loja de verdade, inspirado em neo3dprint.com.br (sem grades, sem cara "tecnológica").
 - [x] Tirar menções a impressão 3D; manter só material e tamanho na ficha do produto.
-- [ ] Login de clientes (conta, entrar, sair).
-- [ ] Na compra: exigir login e pedir endereço de entrega.
+- [x] Login de clientes (conta, entrar, sair).
+- [x] Na compra: exigir login e pedir endereço de entrega.
 
 - [x] Aplicar nome PRimtZ, logo enviada, favicon e paleta azul-marinho/ciano/magenta; preservar catálogo, login e carrinho.
 
 ## Coleção Mokis e linhas da loja
-- [ ] Criar seis abas: Mokis, utilitários, bonecos, personalizados, religiosos e sua ideia.
-- [ ] Preparar Mokis escolhido/aleatório sem cobrar valores inventados.
-- [ ] Manter catálogo, carrinho e pagamento existentes; acrescentar Mercado Livre e seção de canais.
-- [ ] Testar navegação, escolhas dos Mokis, filtros e envio de ideia pelo WhatsApp.
-- [ ] Preços definitivos dos Mokis e links de lojas: aguardam usuário.
+- [x] Criar seis abas: Mokis, utilitários, bonecos, personalizados, religiosos e sua ideia.
+- [x] Preparar Moki aleatório por R$ 20 e escolhido por R$ 40.
+- [x] Manter catálogo, carrinho e pagamento existentes; acrescentar Mercado Livre e seção de canais.
+- [x] Testar navegação, escolhas dos Mokis, filtros e envio de ideia pelo WhatsApp.
+- [x] Preços confirmados: aleatório R$ 20 e escolhido R$ 40; canais de lojas ficam Em breve por solicitação do usuário.
+- [ ] Modelos finais, material e tamanho dos Mokis: aguardam definição do usuário; fotos atuais são conceitos identificados.

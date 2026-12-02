@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { categories, isCategory, matchesSearch, products } from "@/data/products";
+import { categories, isCategory, matchesSearch, matchesCategory, products } from "@/data/products";
 import { ProductCard } from "@/components/site/ProductCard";
 
 type SearchParams = { categoria?: string | undefined };
@@ -29,7 +29,7 @@ function Produtos() {
   const [q, setQ] = useState("");
 
   const list = useMemo(() => {
-    return products.filter((p) => (!categoria || p.category === categoria) && matchesSearch(p, q));
+    return products.filter((p) => (!categoria || matchesCategory(p, categoria)) && matchesSearch(p, q));
   }, [categoria, q]);
 
   const pill = (active: boolean) =>

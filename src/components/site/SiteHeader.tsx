@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CartButton } from "@/components/site/CartDrawer";
 import logo from "@/assets/primtz-logo.png.asset.json";
+import { CollectionNav } from "@/components/site/CollectionNav";
 
 const nav = [
   { to: "/", label: "Início" },
@@ -49,6 +50,7 @@ export function SiteHeader() {
         </Button>
         </div>
       </div>
+      <CollectionNav onNavigate={() => setOpen(false)} />
       {open && (
         <nav id="mobile-navigation" aria-label="Navegação móvel" className="container-oe flex flex-col gap-1 pb-8 md:hidden animate-fade-up">
           {nav.map((n) => (

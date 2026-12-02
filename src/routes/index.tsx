@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CreditCard, MessageCircle, UserRound } from "lucide-react";
-import { categories, featuredProducts, products } from "@/data/products";
+import { collections, featuredProducts, products, mokiCover } from "@/data/products";
 import { ProductCard } from "@/components/site/ProductCard";
-import { whatsappLink } from "@/config/brand";
+import { Button } from "@/components/ui/button";
+import { ChannelsSection } from "@/components/site/ChannelsSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "PRimtZ — Decoração, acessórios e presentes" },
-    { name: "description", content: "Encontre decoração, organização, acessórios e presentes personalizados na PRimtZ. Compre online com Mercado Pago." },
-    { property: "og:title", content: "PRimtZ — Decoração, acessórios e presentes" },
+    { title: "PRimtZ — Mokis, colecionáveis e personalizados" },
+    { name: "description", content: "Conheça os Mokis colecionáveis: aleatório por R$ 20 ou escolhido por R$ 40. Utilitários, bonecos e encomendas personalizadas na PRimtZ." },
+    { property: "og:title", content: "PRimtZ — Mokis, colecionáveis e personalizados" },
     { property: "og:description", content: "Produtos com personalidade para sua casa, sua mesa e seu dia a dia." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -26,25 +27,15 @@ function Index() {
           <span className="flex items-center gap-2"><CreditCard className="h-4 w-4 text-brand-cyan" /> Pix, cartão e boleto pelo Mercado Pago</span>
         </div>
       </div>
-      <section className="container-oe pt-10 md:pt-12">
-        <div className="flex flex-wrap items-end justify-between gap-5 border-b border-border pb-7">
-          <div>
-            <p className="eyebrow">Sua próxima descoberta</p>
-            <h1 className="mt-2 text-4xl md:text-5xl">PRimtZ</h1>
-            <p className="mt-3 max-w-xl text-muted-foreground">Para decorar, organizar, presentear. Encontre o detalhe que é a sua cara.</p>
-          </div>
-          <Link to="/produtos" search={{}} className="btn-oe">Todos os produtos <ArrowRight className="h-4 w-4" /></Link>
+      <section className="container-oe pt-8 md:pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div><p className="eyebrow">Colecionáveis PRimtZ</p><h1 className="mt-2 text-5xl md:text-6xl">Mokis</h1><p className="mt-3 text-muted-foreground">Quebre o ovo. Descubra seu novo monstrinho.</p></div>
+          <Button asChild className="h-auto py-3"><Link to="/mokis">Começar minha coleção <ArrowRight className="h-4 w-4" /></Link></Button>
         </div>
-        <nav aria-label="Categorias" className="flex flex-wrap gap-x-7 gap-y-3 py-5 text-sm">
-          {categories.map((c) => <Link key={c.slug} to="/produtos" search={{ categoria: c.slug }} className="link-underline font-medium hover:text-primary">{c.name}</Link>)}
-        </nav>
-        <div className="mt-3 flex items-center justify-between gap-4">
-          <h2 className="text-2xl">Em destaque</h2>
-          <span className="text-xs text-muted-foreground">Escolhidos para você</span>
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">
-          {featured.map((p) => <ProductCard key={p.slug} product={p} />)}
-        </div>
+        <Link to="/mokis" className="mt-6 block"><img src={mokiCover} alt="Conceitos de Mokis azul, rosa e dragão dentro de ovos" width={1254} height={627} className="aspect-[2/1] w-full bg-secondary object-contain md:aspect-[4/1]" /></Link>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm"><p><span className="font-bold text-primary">Aleatório · R$ 20</span><span className="mx-3 text-muted-foreground">ou</span><span className="font-bold text-accent">Escolhido · R$ 40</span></p><p className="text-xs text-muted-foreground">Conceitos ilustrativos da coleção</p></div>
+        <div className="mt-10 flex items-center justify-between gap-4"><h2 className="text-2xl">Mais da PRimtZ</h2><Button asChild variant="link"><Link to="/produtos" search={{}}>Todo o catálogo <ArrowRight /></Link></Button></div>
+        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">{featured.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
       </section>
       <section className="mt-14 border-y border-border bg-secondary">
         <div className="container-oe grid gap-7 py-8 md:grid-cols-3">
@@ -53,14 +44,12 @@ function Index() {
       </section>
       <section className="container-oe py-12">
         <div className="flex items-end justify-between gap-4"><h2 className="text-3xl">Mais para descobrir</h2><Link to="/produtos" search={{}} className="link-underline text-sm">Ver tudo →</Link></div>
-        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">{products.filter((p) => !p.featured).map((p) => <ProductCard key={p.slug} product={p} />)}</div>
+        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">{products.filter((p) => !p.featured && !p.mokiMode).map((p) => <ProductCard key={p.slug} product={p} />)}</div>
       </section>
-      <section className="bg-ink py-12 text-ink-foreground">
-        <div className="container-oe flex flex-col justify-between gap-7 md:flex-row md:items-center">
-          <div><p className="text-sm font-semibold text-brand-cyan">Um presente só seu</p><h2 className="mt-3 text-3xl">Sua ideia. Nosso próximo projeto.</h2><p className="mt-3 max-w-xl text-sm text-ink-foreground/75">Nomes, iniciais e peças sob medida. Converse com a gente sobre seu personalizado.</p></div>
-          <a href={whatsappLink("Olá, PRimtZ! Quero um produto personalizado.")} target="_blank" rel="noreferrer" className="btn-oe shrink-0">Pedir personalizado <ArrowRight className="h-4 w-4" /></a>
-        </div>
+      <section className="mt-10 border-t border-border bg-secondary py-10">
+        <div className="container-oe"><h2 className="text-3xl">Encontre o seu universo</h2><div className="mt-7 grid grid-cols-2 gap-6 md:grid-cols-3">{collections.map((c) => <Link key={c.slug} to={c.path} className="group"><img src={c.image} alt={c.name} loading="lazy" className="aspect-[4/3] w-full rounded-md object-cover" /><h3 className="mt-3 text-xl">{c.name}</h3><p className="mt-2 text-sm text-muted-foreground">{c.description}</p></Link>)}</div></div>
       </section>
+      <ChannelsSection />
     </>
   );
 }
