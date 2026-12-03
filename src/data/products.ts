@@ -137,7 +137,7 @@ export const products: Product[] = [
     images: [vaso],
     featured: true,
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "dragao-articulado",
@@ -153,7 +153,7 @@ export const products: Product[] = [
     colorImages: { grafite: dragao, oliva: dragaoOliva, areia: dragaoAreia },
     featured: true,
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "organizador-de-mesa",
@@ -168,7 +168,7 @@ export const products: Product[] = [
     images: [organizador],
     featured: true,
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "suporte-para-headset",
@@ -183,7 +183,7 @@ export const products: Product[] = [
     images: [headset],
     featured: true,
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "kit-organizador-de-cabos",
@@ -197,7 +197,7 @@ export const products: Product[] = [
     colors: ["oliva", "areia", "branco"],
     images: [cabos],
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "chaveiro-personalizado",
@@ -211,7 +211,7 @@ export const products: Product[] = [
     colors: ["oliva", "terracota", "areia", "preto"],
     images: [chaveiro],
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "luminaria-decorativa",
@@ -225,7 +225,7 @@ export const products: Product[] = [
     colors: ["branco", "areia"],
     images: [luminaria],
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "suporte-para-controle",
@@ -239,7 +239,7 @@ export const products: Product[] = [
     colors: ["preto", "grafite"],
     images: [controle],
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "cachepo-geometrico",
@@ -253,7 +253,7 @@ export const products: Product[] = [
     colors: ["terracota"],
     images: [cachepo],
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
   {
     slug: "suporte-para-celular",
@@ -267,7 +267,7 @@ export const products: Product[] = [
     colors: ["branco"],
     images: [suporteCelular],
     example: true,
-    price: 1, // valor de teste — trocar pelo preço real
+    inquiryOnly: true, // sem preço real: pedido pelo WhatsApp
   },
 ];
 
@@ -275,8 +275,11 @@ export const products: Product[] = [
 export const categoryName = (slug: string) =>
   categories.find((c) => c.slug === slug)?.name ?? slug;
 
+/** Filtros do catálogo: as linhas oficiais da PRimtZ. */
+export const catalogFilters = collections.filter((c) => c.slug !== "sua-ideia");
+
 export const isCategory = (slug: string): slug is CategorySlug =>
-  categories.some((c) => c.slug === slug);
+  catalogFilters.some((c) => c.slug === slug);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
@@ -347,7 +350,10 @@ export const matchesSearch = (p: Product, term: string) => {
 };
 
 /** Produtos por linha, mantendo a decoração existente no catálogo geral. */
-export const matchesCategory = (p: Product, slug: string) => p.category === slug || (slug === "utilitarios" && (p.category === "organizacao" || p.category === "acessorios"));
+export const matchesCategory = (p: Product, slug: string) =>
+  p.category === slug ||
+  (slug === "utilitarios" && (p.category === "organizacao" || p.category === "acessorios")) ||
+  (slug === "personalizados" && p.category === "decoracao");
 export const collectionProducts = (slug: CollectionSlug) => products.filter((p) => matchesCategory(p, slug));
 export const chosenMokis = () => products.filter((p) => p.mokiMode === "chosen");
 export const randomMoki = () => products.find((p) => p.mokiMode === "random");

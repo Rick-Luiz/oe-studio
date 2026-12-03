@@ -4,9 +4,9 @@ import { addToCart, cartCount, cartTotal, orderMessage, parseCart, paymentLines,
 
 describe("Carrinho", () => {
   it("soma quantidades do mesmo produto e cor", () => {
-    let c = addToCart([], "vaso-organico", "oliva");
-    c = addToCart(c, "vaso-organico", "oliva");
-    c = addToCart(c, "vaso-organico", "areia");
+    let c = addToCart([], "moki-azul", null);
+    c = addToCart(c, "moki-azul", null);
+    c = addToCart(c, "moki-rosa", null);
     expect(c).toHaveLength(2);
     expect(cartCount(c)).toBe(3);
   });
@@ -23,8 +23,8 @@ describe("Carrinho", () => {
     try { expect(cartTotal(addToCart([], "sem-preco", "oliva"))).toBeNull(); } finally { products.pop(); }
   });
   it("mensagem do pedido lista produto, quantidade e cor", () => {
-    const c = addToCart(addToCart([], "vaso-organico", "oliva"), "vaso-organico", "oliva");
-    expect(orderMessage(c)).toContain("2x Vaso Orgânico — cor Verde-oliva");
+    const c = addToCart(addToCart([], "moki-azul", null), "moki-azul", null);
+    expect(orderMessage(c)).toContain("2x Moki Azul — Escolhido");
   });
   it("ignora carrinho salvo inválido", () => {
     expect(parseCart("{bad")).toEqual([]);

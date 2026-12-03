@@ -5,6 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { addToCart, cartTotal, paymentLines, type CartItem } from "@/lib/cart-logic";
 import { addressSchema, customerSchema } from "@/lib/address";
 import type { ColorKey } from "@/data/products";
+import { quoteShipping } from "@/lib/shipping";
 
 const input = z.object({
   items: z
@@ -13,11 +14,12 @@ const input = z.object({
     .max(50),
   address: addressSchema,
   customer: customerSchema,
+  shipping: z.enum(["economico", "expresso"]),
 });
 
 export type PaymentResult =
   | { ok: true; url: string; orderId: string }
-  | { ok: false; error: "not_configured" | "no_price" | "provider" };
+  | { ok: false; error: "not_configured" | "no_price" | "provider" | "shipping" };
 
 /** Cria o pedido do cliente logado e abre o pagamento no Mercado Pago (Pix, cartão, boleto). */
 export const createCheckout = createServerFn({ method: "POST" })
@@ -30,8 +32,13 @@ export const createCheckout = createServerFn({ method: "POST" })
     // Revalida tudo pelo catálogo: produto, cor e preço nunca vêm do navegador.
     const items = data.items.reduce<CartItem[]>((acc, i) => addToCart(acc, i.slug, i.color as ColorKey | null, i.qty), []);
     const lines = paymentLines(items);
-    const total = cartTotal(items);
-    if (!lines || total == null) return { ok: false, error: "no_price" };
+    const subtotal = cartTotal(items);
+    if (!lines || subtotal == null) return { ok: false, error: "no_price" };
+    // Frete recalculado no servidor pela tabela regional.
+    const ship = quoteShipping(data.address.cep, data.address.state, data.shipping);
+    if (!ship) return { ok: false, error: "shipping" };
+    const total = Math.round((subtotal + ship.price) * 100) / 100;
+    const allLines = [...lines, { id: `frete-${ship.method}`, title: `Frete ${ship.label} (${ship.days[0]} a ${ship.days[1]} dias úteis)`, quantity: 1, unit_price: ship.price, currency_id: "BRL" as const }];
 
     const email = typeof context.claims.email === "string" ? context.claims.email : "";
     await context.supabase
@@ -44,8 +51,10 @@ export const createCheckout = createServerFn({ method: "POST" })
       .from("orders")
       .insert({
         user_id: context.userId,
-        items: lines.map((line) => ({ ...line })),
+        items: allLines.map((line) => ({ ...line })),
         total,
+        shipping_method: ship.method,
+        shipping_cost: ship.price,
         shipping_address: { ...data.address },
         customer: { ...data.customer, email },
       })
@@ -65,7 +74,7 @@ export const createCheckout = createServerFn({ method: "POST" })
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          items: lines,
+          items: allLines,
           external_reference: order.id,
           payer: {
             name: first,
@@ -76,7 +85,7 @@ export const createCheckout = createServerFn({ method: "POST" })
           },
           back_urls: { success: back("aprovado"), pending: back("pendente"), failure: back("recusado") },
           ...(isHttps ? { auto_return: "approved", notification_url: `${origin}/api/public/mercadopago` } : {}),
-          statement_descriptor: "OE STUDIO",
+          statement_descriptor: "PRIMTZ",
           payment_methods: { installments: 12 },
         }),
       });

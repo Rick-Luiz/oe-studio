@@ -69,6 +69,8 @@ export type Database = {
           mp_payment_id: string | null
           mp_preference_id: string | null
           shipping_address: NonNullable<Json>
+          shipping_cost: number
+          shipping_method: string | null
           status: string
           total: number
           updated_at: string
@@ -83,6 +85,8 @@ export type Database = {
           mp_payment_id?: string | null
           mp_preference_id?: string | null
           shipping_address: NonNullable<Json>
+          shipping_cost?: number
+          shipping_method?: string | null
           status?: string
           total: number
           updated_at?: string
@@ -96,6 +100,8 @@ export type Database = {
           mp_payment_id?: string | null
           mp_preference_id?: string | null
           shipping_address?: NonNullable<Json>
+          shipping_cost?: number
+          shipping_method?: string | null
           status?: string
           total?: number
           updated_at?: string

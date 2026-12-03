@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { categories, isCategory, matchesSearch, matchesCategory, products } from "@/data/products";
+import { catalogFilters, isCategory, matchesSearch, matchesCategory, products } from "@/data/products";
 import { ProductCard } from "@/components/site/ProductCard";
 
 type SearchParams = { categoria?: string | undefined };
@@ -43,7 +43,7 @@ function Produtos() {
       <div className="mt-12 flex flex-col gap-6 border-y border-border py-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2">
           <Link to="/produtos" search={{}} className={pill(!categoria)}>Todos</Link>
-          {categories.map((c) => (
+          {catalogFilters.map((c) => (
             <Link key={c.slug} to="/produtos" search={{ categoria: c.slug }} className={pill(categoria === c.slug)}>
               {c.name}
             </Link>

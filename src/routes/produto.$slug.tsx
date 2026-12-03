@@ -1,3 +1,4 @@
+import { PRODUCTION_NOTICE } from "@/lib/shipping";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -125,6 +126,7 @@ function ProductView({ product }: { product: Product }) {
               >
                 {colors.length > 0 && !selectedColor ? "Escolha uma cor" : "Adicionar ao carrinho"}
               </Button>}
+              {!product.inquiryOnly && <p className="text-xs text-muted-foreground">{PRODUCTION_NOTICE}</p>}
               {links.map((l) => (
                 <a key={l.channel} href={l.href} target="_blank" rel="noreferrer" className="btn-oe-outline">
                   {l.label}

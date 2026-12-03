@@ -14,6 +14,7 @@ import { colors, formatPrice, getProduct, imageForColor } from "@/data/products"
 import { addressSchema, customerSchema, fieldErrors, formatAddress } from "@/lib/address";
 import { createCheckout } from "@/lib/checkout.functions";
 import { whatsappLink } from "@/config/brand";
+import { PRODUCTION_NOTICE, shippingOptions, type ShippingMethod } from "@/lib/shipping";
 
 export const Route = createFileRoute("/_authenticated/finalizar-compra")({
   head: () => ({
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/_authenticated/finalizar-compra")({
 const ERR = {
   not_configured: "O pagamento online ainda não está ativo. Finalize pelo WhatsApp.",
   no_price: "Algum produto ainda não tem preço. Finalize pelo WhatsApp.",
+  shipping: "Informe um CEP válido para calcular o frete.",
   provider: "Não foi possível abrir o pagamento agora. Tente de novo em instantes.",
 } as const;
 
@@ -62,6 +64,10 @@ function Checkout() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [method, setMethod] = useState<ShippingMethod>("economico");
+  const savedAddr = data?.addresses.find((a) => a.id === selected);
+  const options = savedAddr ? shippingOptions(savedAddr.cep, savedAddr.state) : shippingOptions(draft.cep, draft.state);
+  const ship = options.find((o) => o.method === method) ?? null;
 
   useEffect(() => {
     if (!data) return;
@@ -86,7 +92,7 @@ function Checkout() {
       if (!saved && save && data) {
         await supabase.from("addresses").insert({ ...a.data, user_id: data.userId, is_default: data.addresses.length === 0 });
       }
-      const r = await pay({ data: { items, address: a.data, customer: c.data } });
+      const r = await pay({ data: { items, address: a.data, customer: c.data, shipping: method } });
       if (r.ok) { window.location.href = r.url; return; }
       setError(ERR[r.error]);
     } catch {
@@ -156,7 +162,24 @@ function Checkout() {
           </div>
 
           <div className="card-oe p-6 md:p-8">
-            <h2 className="text-xl"><span className="text-primary">3.</span> Pagamento</h2>
+            <h2 className="text-xl"><span className="text-primary">3.</span> Frete</h2>
+            {options.length === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">Informe o CEP de entrega para ver as opções de envio.</p>
+            ) : (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Opção de frete">
+                {options.map((o) => (
+                  <label key={o.method} className={`flex cursor-pointer gap-3 rounded-xl border p-4 text-sm ${method === o.method ? "border-primary bg-secondary" : "border-border"}`}>
+                    <input type="radio" name="ship" checked={method === o.method} onChange={() => setMethod(o.method)} className="mt-1 accent-primary" />
+                    <span><strong className="block">{o.label} · {formatPrice(o.price)}</strong><span className="text-muted-foreground">{o.days[0]} a {o.days[1]} dias úteis após o envio</span></span>
+                  </label>
+                ))}
+              </div>
+            )}
+            <p className="mt-4 rounded-lg bg-secondary p-3 text-xs text-muted-foreground">{PRODUCTION_NOTICE}</p>
+          </div>
+
+          <div className="card-oe p-6 md:p-8">
+            <h2 className="text-xl"><span className="text-primary">4.</span> Pagamento</h2>
             <p className="mt-2 text-sm text-muted-foreground">Você será levado ao ambiente seguro do Mercado Pago para pagar com Pix, cartão de crédito (até 12x) ou boleto.</p>
           </div>
         </div>
@@ -181,11 +204,11 @@ function Checkout() {
           </ul>
           <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
             <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd>{total != null ? formatPrice(total) : "—"}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted-foreground">Frete</dt><dd>Combinado pelo WhatsApp</dd></div>
-            <div className="flex justify-between pt-2 text-lg font-semibold"><dt>Total</dt><dd className="text-primary">{total != null ? formatPrice(total) : "A combinar"}</dd></div>
+            <div className="flex justify-between"><dt className="text-muted-foreground">Frete</dt><dd>{ship ? formatPrice(ship.price) : "Informe o CEP"}</dd></div>
+            <div className="flex justify-between pt-2 text-lg font-semibold"><dt>Total</dt><dd className="text-primary">{total != null ? formatPrice(total + (ship?.price ?? 0)) : "A combinar"}</dd></div>
           </dl>
           {total != null ? (
-            <Button className="btn-oe mt-6 h-auto w-full" disabled={busy} onClick={submit}>
+            <Button className="btn-oe mt-6 h-auto w-full" disabled={busy || !ship} onClick={submit}>
               <Lock className="h-4 w-4" /> {busy ? "Abrindo pagamento…" : "Ir para o pagamento"}
             </Button>
           ) : (

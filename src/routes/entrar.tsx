@@ -60,12 +60,13 @@ function EntrarPage() {
         if (password.length < 8) {
           setError("A senha precisa ter pelo menos 8 caracteres.");
         } else {
-          const { error: err } = await supabase.auth.signUp({
+          const { data: su, error: err } = await supabase.auth.signUp({
             email,
             password,
             options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/entrar` },
           });
           if (err) setError("Não foi possível criar a conta. Verifique o e-mail ou tente outra senha.");
+          else if (su.session) setNotice("Conta criada! Entrando…");
           else setNotice("Conta criada! Enviamos um link para o seu e-mail. Clique nele para confirmar e depois entre aqui.");
         }
       } else {

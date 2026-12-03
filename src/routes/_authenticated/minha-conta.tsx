@@ -11,6 +11,7 @@ import { AddressForm, emptyAddress, type AddressDraft } from "@/components/site/
 import { addressSchema, fieldErrors, formatAddress, ORDER_STATUS_LABEL } from "@/lib/address";
 import { formatPrice } from "@/data/products";
 import { useAuth } from "@/lib/auth";
+import { whatsappLink } from "@/config/brand";
 
 export const Route = createFileRoute("/_authenticated/minha-conta")({
   head: () => ({
@@ -115,6 +116,9 @@ function Conta() {
                   {lines.map((l, i) => <li key={i}>{l.quantity}x {l.title}</li>)}
                 </ul>
                 {addr && <p className="mt-3 text-xs text-muted-foreground">Entrega: {formatAddress(addr)}</p>}
+                <Button asChild variant="outline" className="mt-4 rounded-full">
+                  <a href={whatsappLink(`Olá, PRimtZ! Quero falar sobre o pedido nº ${o.id.slice(0, 8).toUpperCase()} (${formatPrice(Number(o.total))}):\n${lines.map((l) => `• ${l.quantity}x ${l.title}`).join("\n")}`)} target="_blank" rel="noreferrer">Falar sobre este pedido no WhatsApp</a>
+                </Button>
               </article>
             );
           })}

@@ -38,3 +38,4 @@ use the editor.
 - Represent random and individually chosen Mokis as separate catalog products with shared price constants, so the existing cart and server-side repricing preserve the exact purchase mode without assigning a random model in the browser.
 - Keep collection descriptions and examples in the static catalog, render collection pages with shared components, and use dedicated content routes so each product line has a direct URL and its own metadata.
 - Concept products marked inquiryOnly cannot enter the cart; inquiries use the official WhatsApp until a real offer is configured.
+- Shipping is quoted from the regional table in src/lib/shipping.ts and recomputed on the server at checkout, added as a line to the Mercado Pago preference, so the browser never sets the freight price.
