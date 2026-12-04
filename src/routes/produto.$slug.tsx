@@ -8,6 +8,7 @@ import {
   getProduct,
   imageForColor,
   productColors,
+  productCollection,
   productSpecs,
   products,
   type Product,
@@ -15,6 +16,7 @@ import {
 import { ProductCard } from "@/components/site/ProductCard";
 import { ColorPicker } from "@/components/site/ProductColors";
 import { ExampleBadge } from "@/components/site/ExampleBadge";
+import { ShippingCalculator } from "@/components/site/ShippingCalculator";
 import { whatsappLink } from "@/config/brand";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
@@ -57,6 +59,7 @@ function ProductView({ product }: { product: Product }) {
   const price = displayPrice(product);
   const specs = productSpecs(product);
   const links = buyLinks(product);
+  const collection = productCollection(product);
   const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 3);
   const wa = whatsappLink(
     `Olá, PRimtZ! Tenho interesse no produto ${product.name}${selectedColor ? ` na cor ${selectedColor.name}` : ""}.`,
@@ -66,13 +69,15 @@ function ProductView({ product }: { product: Product }) {
 
   return (
     <>
-      <section className="container-oe pt-10">
+      <section className="container-site pt-10">
         <nav className="text-xs text-muted-foreground">
           <Link to="/produtos" search={{}} className="hover:text-foreground">Produtos</Link>
           {" / "}
-          <Link to="/produtos" search={{ categoria: product.category }} className="hover:text-foreground">
-            {categoryName(product.category)}
-          </Link>
+          {collection ? (
+            <Link to={collection.path} className="hover:text-foreground">{categoryName(product.category)}</Link>
+          ) : (
+            <Link to="/produtos" search={{}} className="hover:text-foreground">{categoryName(product.category)}</Link>
+          )}
         </nav>
         <div className="mt-8 grid gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
@@ -120,15 +125,16 @@ function ProductView({ product }: { product: Product }) {
 
             <div className="mt-10 flex flex-col gap-3">
               {product.inquiryOnly ? <Button asChild className="h-auto py-4"><a href={wa} target="_blank" rel="noreferrer">Consultar encomenda no WhatsApp</a></Button> : <Button
-                className="btn-oe h-auto"
+                className="btn-site h-auto"
                 disabled={colors.length > 0 && !selectedColor}
                 onClick={() => add(product.slug, selectedColor?.key ?? null)}
               >
                 {colors.length > 0 && !selectedColor ? "Escolha uma cor" : "Adicionar ao carrinho"}
               </Button>}
               {!product.inquiryOnly && <p className="text-xs text-muted-foreground">{PRODUCTION_NOTICE}</p>}
+              {!product.inquiryOnly && <ShippingCalculator />}
               {links.map((l) => (
-                <a key={l.channel} href={l.href} target="_blank" rel="noreferrer" className="btn-oe-outline">
+                <a key={l.channel} href={l.href} target="_blank" rel="noreferrer" className="btn-site-outline">
                   {l.label}
                 </a>
               ))}
@@ -144,7 +150,7 @@ function ProductView({ product }: { product: Product }) {
       </section>
 
       {related.length > 0 && (
-        <section className="container-oe mt-32">
+        <section className="container-site mt-32">
           <h2 className="text-4xl">Você também pode gostar</h2>
           <div className="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => <ProductCard key={p.slug} product={p} />)}

@@ -10,7 +10,7 @@ export function MokiShop() {
   const models = chosenMokis();
   const selected = mode === "random" ? randomMoki() : models.find((m) => m.slug === chosen);
   const { add } = useCart();
-  return <section className="container-oe py-10" aria-labelledby="moki-buy-title">
+  return <section className="container-site py-10" aria-labelledby="moki-buy-title">
     <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="eyebrow">Sua coleção começa aqui</p><h2 id="moki-buy-title" className="mt-2 text-3xl">Qual vai ser o seu Moki?</h2></div><span className="text-sm text-muted-foreground">1 ovo · 1 monstrinho</span></div>
     <div className="mt-6 grid gap-3 sm:grid-cols-2" role="group" aria-label="Modalidade do Moki">
       <Button variant={mode === "random" ? "default" : "outline"} aria-pressed={mode === "random"} onClick={() => setMode("random")} className={`h-auto justify-start whitespace-normal p-5 text-left ${mode === "random" ? "bg-primary text-primary-foreground" : ""}`}><Shuffle className="shrink-0" /><span className="flex-1"><span className="block font-bold">Aleatório</span><span className="block text-xs font-normal">O monstrinho é uma surpresa</span></span><span className="font-bold">{formatPrice(mokiPrices.random)}</span></Button>

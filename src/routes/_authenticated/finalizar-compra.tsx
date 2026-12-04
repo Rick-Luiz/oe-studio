@@ -103,21 +103,21 @@ function Checkout() {
 
   if (items.length === 0) {
     return (
-      <section className="container-oe py-24 text-center">
+      <section className="container-site py-24 text-center">
         <h1 className="text-4xl">Seu carrinho está vazio</h1>
         <p className="mt-4 text-muted-foreground">Escolha seus produtos para finalizar a compra.</p>
-        <Link to="/produtos" search={{}} className="btn-oe mt-8">Ver produtos</Link>
+        <Link to="/produtos" search={{}} className="btn-site mt-8">Ver produtos</Link>
       </section>
     );
   }
 
   return (
-    <section className="container-oe py-12 md:py-16">
+    <section className="container-site py-12 md:py-16">
       <p className="eyebrow">Checkout</p>
       <h1 className="mt-3 text-4xl md:text-5xl">Finalizar compra</h1>
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_400px]">
         <div className="space-y-6">
-          <div className="card-oe p-6 md:p-8">
+          <div className="card-site p-6 md:p-8">
             <h2 className="text-xl"><span className="text-primary">1.</span> Seus dados</h2>
             <p className="mt-1 text-sm text-muted-foreground">{data?.email}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -134,7 +134,7 @@ function Checkout() {
             </div>
           </div>
 
-          <div className="card-oe p-6 md:p-8">
+          <div className="card-site p-6 md:p-8">
             <h2 className="text-xl"><span className="text-primary">2.</span> Endereço de entrega</h2>
             <div className="mt-6 space-y-3" role="radiogroup" aria-label="Endereço de entrega">
               {data?.addresses.map((a) => (
@@ -161,7 +161,7 @@ function Checkout() {
             )}
           </div>
 
-          <div className="card-oe p-6 md:p-8">
+          <div className="card-site p-6 md:p-8">
             <h2 className="text-xl"><span className="text-primary">3.</span> Frete</h2>
             {options.length === 0 ? (
               <p className="mt-2 text-sm text-muted-foreground">Informe o CEP de entrega para ver as opções de envio.</p>
@@ -178,13 +178,13 @@ function Checkout() {
             <p className="mt-4 rounded-lg bg-secondary p-3 text-xs text-muted-foreground">{PRODUCTION_NOTICE}</p>
           </div>
 
-          <div className="card-oe p-6 md:p-8">
+          <div className="card-site p-6 md:p-8">
             <h2 className="text-xl"><span className="text-primary">4.</span> Pagamento</h2>
             <p className="mt-2 text-sm text-muted-foreground">Você será levado ao ambiente seguro do Mercado Pago para pagar com Pix, cartão de crédito (até 12x) ou boleto.</p>
           </div>
         </div>
 
-        <aside className="card-oe h-fit p-6 md:p-8 lg:sticky lg:top-28">
+        <aside className="card-site h-fit p-6 md:p-8 lg:sticky lg:top-28">
           <h2 className="text-xl">Resumo do pedido</h2>
           <ul className="mt-6 divide-y divide-border">
             {items.map((i) => {
@@ -208,11 +208,14 @@ function Checkout() {
             <div className="flex justify-between pt-2 text-lg font-semibold"><dt>Total</dt><dd className="text-primary">{total != null ? formatPrice(total + (ship?.price ?? 0)) : "A combinar"}</dd></div>
           </dl>
           {total != null ? (
-            <Button className="btn-oe mt-6 h-auto w-full" disabled={busy || !ship} onClick={submit}>
-              <Lock className="h-4 w-4" /> {busy ? "Abrindo pagamento…" : "Ir para o pagamento"}
-            </Button>
+            <>
+              <Button className="btn-site mt-6 h-auto w-full" disabled={busy || !ship} aria-describedby={!ship ? "shipping-required" : undefined} onClick={submit}>
+                <Lock className="h-4 w-4" /> {busy ? "Abrindo pagamento…" : "Ir para o pagamento"}
+              </Button>
+              {!ship && <p id="shipping-required" className="mt-3 text-sm text-muted-foreground">Informe o CEP de entrega para calcular o frete e liberar o pagamento.</p>}
+            </>
           ) : (
-            <a href={whatsappLink("Olá, PRimtZ! Quero finalizar meu pedido.")} target="_blank" rel="noreferrer" className="btn-oe mt-6 w-full">Finalizar pelo WhatsApp</a>
+            <a href={whatsappLink("Olá, PRimtZ! Quero finalizar meu pedido.")} target="_blank" rel="noreferrer" className="btn-site mt-6 w-full">Finalizar pelo WhatsApp</a>
           )}
           {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
           <p className="mt-4 text-center text-xs text-muted-foreground">Pagamento processado pelo Mercado Pago. Não guardamos dados do seu cartão.</p>

@@ -30,7 +30,7 @@ export const Route = createFileRoute("/pedido")({
 });
 
 const COPY: Record<Resultado, { title: string; text: string }> = {
-  aprovado: { title: "Pagamento aprovado!", text: "Obrigado pela compra. Já recebemos seu pedido e o endereço de entrega. Vamos falar com você pelo WhatsApp para combinar o frete e o prazo." },
+  aprovado: { title: "Pagamento aprovado!", text: "Obrigado pela compra! Seu pagamento foi confirmado com frete incluso. Seu pedido já entrou em produção (2 a 5 dias úteis) e você receberá o código de rastreio assim que for postado." },
   pendente: { title: "Pagamento em análise", text: "Assim que o pagamento for confirmado, seu pedido entra em produção. Pix e boleto podem levar alguns minutos." },
   recusado: { title: "Pagamento não concluído", text: "Nenhum valor foi cobrado. Você pode tentar novamente pelo carrinho." },
 };
@@ -57,15 +57,15 @@ function PedidoPage() {
   const wa = whatsappLink(`Olá, PRimtZ! Fiz o pedido nº ${code ?? ""} pelo site.`);
 
   return (
-    <section className="container-oe flex min-h-[60vh] flex-col items-start justify-center py-24">
+    <section className="container-site flex min-h-[60vh] flex-col items-start justify-center py-24">
       <p className="eyebrow">Seu pedido</p>
       <h1 className="mt-4 text-4xl lg:text-5xl">{copy.title}</h1>
       <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">{copy.text}</p>
       {code && <p className="mt-4 text-sm text-muted-foreground">Pedido nº {code}</p>}
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link to="/minha-conta" className="btn-oe">Ver meus pedidos</Link>
-        {wa && status !== "recusado" && <a href={wa} target="_blank" rel="noreferrer" className="btn-oe-outline">Falar no WhatsApp</a>}
-        <Link to="/produtos" search={{}} className="btn-oe-outline">Continuar comprando</Link>
+        <Link to="/minha-conta" className="btn-site">Ver meus pedidos</Link>
+        {wa && status !== "recusado" && <a href={wa} target="_blank" rel="noreferrer" className="btn-site-outline">Falar no WhatsApp</a>}
+        <Link to="/produtos" search={{}} className="btn-site-outline">Continuar comprando</Link>
       </div>
     </section>
   );

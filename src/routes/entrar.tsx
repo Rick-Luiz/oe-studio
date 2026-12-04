@@ -9,7 +9,7 @@ import { GoogleButton } from "@/components/site/GoogleButton";
 import { safeRedirect, useAuth } from "@/lib/auth";
 
 type Mode = "entrar" | "criar" | "esqueci";
-const AFTER_KEY = "oe-after-login";
+const AFTER_KEY = "primtz-after-login";
 
 export const Route = createFileRoute("/entrar")({
   validateSearch: (s: Record<string, unknown>): { redirect?: string | undefined } =>
@@ -88,8 +88,8 @@ function EntrarPage() {
   const titles: Record<Mode, string> = { entrar: "Entrar na sua conta", criar: "Criar sua conta", esqueci: "Recuperar senha" };
 
   return (
-    <section className="container-oe flex justify-center py-16 md:py-24">
-      <div className="card-oe w-full max-w-md p-8 md:p-10">
+    <section className="container-site flex justify-center py-16 md:py-24">
+      <div className="card-site w-full max-w-md p-8 md:p-10">
         <p className="eyebrow">Minha conta</p>
         <h1 className="mt-3 text-3xl">{titles[mode]}</h1>
         {redirect?.includes("finalizar-compra") && mode !== "esqueci" && (
@@ -129,7 +129,7 @@ function EntrarPage() {
           )}
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           {notice && <p role="status" className="rounded-lg bg-secondary p-3 text-sm">{notice}</p>}
-          <Button type="submit" disabled={busy} className="btn-oe h-auto w-full">
+          <Button type="submit" disabled={busy} className="btn-site h-auto w-full">
             {busy ? "Aguarde…" : mode === "entrar" ? "Entrar" : mode === "criar" ? "Criar conta" : "Enviar link"}
           </Button>
         </form>

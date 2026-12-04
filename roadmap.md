@@ -23,3 +23,12 @@
 - [x] Testar navegação, escolhas dos Mokis, filtros e envio de ideia pelo WhatsApp.
 - [x] Preços confirmados: aleatório R$ 20 e escolhido R$ 40; canais de lojas ficam Em breve por solicitação do usuário.
 - [ ] Modelos finais, material e tamanho dos Mokis: aguardam definição do usuário; fotos atuais são conceitos identificados.
+
+## Pacote de consistência e experiência de compra
+- [ ] Atualizar pós-compra, carrinho e aviso de frete no checkout.
+- [ ] Adicionar simulador de frete na página de produto.
+- [ ] Corrigir categorias, breadcrumbs e convites das linhas Bonecos e Religiosos.
+- [ ] Revisar Home, Contato, Sobre e metadados institucionais.
+- [ ] Bloquear datas passadas, mascarar telefone e detalhar frete nos pedidos.
+- [ ] Renomear classes e chaves residuais OE sem alterar a aparência.
+- [ ] Rodar testes e validar os fluxos principais no navegador.

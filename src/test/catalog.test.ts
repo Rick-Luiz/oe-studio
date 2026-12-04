@@ -3,10 +3,13 @@ import {
   buyLinks,
   categories,
   colors,
+  collectionProducts,
   displayPrice,
+  getProduct,
   imageForColor,
   matchesSearch,
   productColors,
+  productCollection,
   productSpecs,
   products,
   type Product,
@@ -88,5 +91,18 @@ describe("Catálogo", () => {
     expect(matchesSearch(base, "petg")).toBe(true);
     expect(matchesSearch(base, "decoracao")).toBe(true);
     expect(matchesSearch(base, "grafite")).toBe(false);
+  });
+  it("mantém decorações antigas fora de Personalizados", () => {
+    const slugs = collectionProducts("personalizados").map((p) => p.slug);
+    expect(slugs).toContain("chaveiro-personalizado");
+    expect(slugs).toContain("luminaria-bafo-de-dragao");
+    for (const slug of ["vaso-organico", "dragao-articulado", "cachepo-geometrico", "luminaria-decorativa"]) {
+      expect(slugs).not.toContain(slug);
+    }
+  });
+  it("leva cada breadcrumb a uma linha oficial ou ao catálogo geral", () => {
+    expect(productCollection(getProduct("suporte-para-celular")!)?.path).toBe("/utilitarios");
+    expect(productCollection(getProduct("luminaria-bafo-de-dragao")!)?.path).toBe("/personalizados");
+    expect(productCollection(getProduct("vaso-organico")!)).toBeUndefined();
   });
 });

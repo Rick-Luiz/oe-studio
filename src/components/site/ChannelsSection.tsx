@@ -10,7 +10,7 @@ export function ChannelsSection() {
     { label: "Mercado Livre", href: brand.mercadoLivre },
   ];
   return (
-    <section className="container-oe mt-14 border-t border-border pt-10" aria-labelledby="channels-title">
+    <section className="container-site mt-14 border-t border-border pt-10" aria-labelledby="channels-title">
       <p className="eyebrow">Onde encontrar</p>
       <h2 id="channels-title" className="mt-3 max-w-2xl text-3xl">PRimtZ nas suas lojas favoritas</h2>
       <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

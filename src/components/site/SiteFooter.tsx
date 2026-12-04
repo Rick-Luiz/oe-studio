@@ -14,7 +14,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-20 border-t border-border bg-ink text-ink-foreground">
-      <div className="container-oe grid gap-14 py-20 md:grid-cols-4">
+      <div className="container-site grid gap-14 py-20 md:grid-cols-4">
         <div className="md:col-span-2">
           <img src={logo.url} alt="PRimtZ" className="h-24 w-36 rounded-md bg-logo-surface object-contain" />
           <p className="mt-4 max-w-sm text-sm opacity-70">
@@ -47,7 +47,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="container-oe border-t border-ink-foreground/15 py-6 text-xs opacity-60">
+      <div className="container-site border-t border-ink-foreground/15 py-6 text-xs opacity-60">
         © {new Date().getFullYear()} PRimtZ. Fabricado no Brasil.
       </div>
     </footer>

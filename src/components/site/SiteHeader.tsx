@@ -17,7 +17,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="container-oe flex h-24 items-center justify-between">
+      <div className="container-site flex h-24 items-center justify-between">
         <Link to="/" aria-label="PRimtZ — início" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="PRimtZ" width={96} height={86} className="h-20 w-24 object-contain" />
         </Link>
@@ -52,7 +52,7 @@ export function SiteHeader() {
       </div>
       <CollectionNav onNavigate={() => setOpen(false)} />
       {open && (
-        <nav id="mobile-navigation" aria-label="Navegação móvel" className="container-oe flex flex-col gap-1 pb-8 md:hidden animate-fade-up">
+        <nav id="mobile-navigation" aria-label="Navegação móvel" className="container-site flex flex-col gap-1 pb-8 md:hidden animate-fade-up">
           {nav.map((n) => (
             <Link
               key={n.to}

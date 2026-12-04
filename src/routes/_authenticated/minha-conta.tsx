@@ -12,6 +12,7 @@ import { addressSchema, fieldErrors, formatAddress, ORDER_STATUS_LABEL } from "@
 import { formatPrice } from "@/data/products";
 import { useAuth } from "@/lib/auth";
 import { whatsappLink } from "@/config/brand";
+import { formatPhone } from "@/lib/form-fields";
 
 export const Route = createFileRoute("/_authenticated/minha-conta")({
   head: () => ({
@@ -56,7 +57,7 @@ function Conta() {
 
   useEffect(() => {
     setName(data?.profile?.full_name ?? "");
-    setPhone(data?.profile?.phone ?? "");
+    setPhone(formatPhone(data?.profile?.phone ?? ""));
   }, [data?.profile]);
 
   async function saveProfile() {
@@ -79,7 +80,7 @@ function Conta() {
   }
 
   return (
-    <section className="container-oe py-12 md:py-16">
+    <section className="container-site py-12 md:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Minha conta</p>
@@ -97,12 +98,12 @@ function Conta() {
         </TabsList>
 
         <TabsContent value="pedidos" className="mt-6 space-y-4">
-          {data && data.orders.length === 0 && <p className="card-oe p-8 text-muted-foreground">Você ainda não fez nenhum pedido.</p>}
+          {data && data.orders.length === 0 && <p className="card-site p-8 text-muted-foreground">Você ainda não fez nenhum pedido.</p>}
           {data?.orders.map((o) => {
             const lines = (o.items as unknown as Line[]) ?? [];
             const addr = o.shipping_address as unknown as Parameters<typeof formatAddress>[0];
             return (
-              <article key={o.id} className="card-oe p-6">
+              <article key={o.id} className="card-site p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-sm text-muted-foreground">Pedido nº {o.id.slice(0, 8).toUpperCase()} · {new Date(o.created_at).toLocaleDateString("pt-BR")}</p>
@@ -115,6 +116,7 @@ function Conta() {
                 <ul className="mt-4 space-y-1 text-sm">
                   {lines.map((l, i) => <li key={i}>{l.quantity}x {l.title}</li>)}
                 </ul>
+                {(o.shipping_method || Number(o.shipping_cost) > 0) && <p className="mt-3 text-sm text-muted-foreground">Frete: {o.shipping_method === "expresso" ? "Expresso" : o.shipping_method === "economico" ? "Econômico" : "Envio"} · {formatPrice(Number(o.shipping_cost))}</p>}
                 {addr && <p className="mt-3 text-xs text-muted-foreground">Entrega: {formatAddress(addr)}</p>}
                 <Button asChild variant="outline" className="mt-4 rounded-full">
                   <a href={whatsappLink(`Olá, PRimtZ! Quero falar sobre o pedido nº ${o.id.slice(0, 8).toUpperCase()} (${formatPrice(Number(o.total))}):\n${lines.map((l) => `• ${l.quantity}x ${l.title}`).join("\n")}`)} target="_blank" rel="noreferrer">Falar sobre este pedido no WhatsApp</a>
@@ -125,26 +127,26 @@ function Conta() {
         </TabsContent>
 
         <TabsContent value="dados" className="mt-6">
-          <div className="card-oe max-w-xl space-y-4 p-6 md:p-8">
+          <div className="card-site max-w-xl space-y-4 p-6 md:p-8">
             <div className="space-y-1.5"><Label htmlFor="pn">Nome completo</Label><Input id="pn" value={name} onChange={(e) => setName(e.target.value)} className="h-11" /></div>
-            <div className="space-y-1.5"><Label htmlFor="pp">Celular com DDD</Label><Input id="pp" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="h-11" /></div>
-            <Button className="btn-oe h-auto" onClick={saveProfile}>Salvar dados</Button>
+            <div className="space-y-1.5"><Label htmlFor="pp">Celular com DDD</Label><Input id="pp" type="tel" inputMode="tel" autoComplete="tel" maxLength={15} placeholder="(11) 90000-0000" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} className="h-11" /></div>
+            <Button className="btn-site h-auto" onClick={saveProfile}>Salvar dados</Button>
             {savedMsg && <p role="status" className="text-sm text-success">{savedMsg}</p>}
           </div>
         </TabsContent>
 
         <TabsContent value="enderecos" className="mt-6 space-y-4">
           {data?.addresses.map((a) => (
-            <div key={a.id} className="card-oe flex items-start justify-between gap-4 p-5 text-sm">
+            <div key={a.id} className="card-site flex items-start justify-between gap-4 p-5 text-sm">
               <div><p className="font-semibold">{a.recipient}</p><p className="text-muted-foreground">{formatAddress(a)}</p></div>
               <Button variant="ghost" size="icon" aria-label="Excluir endereço" onClick={() => removeAddress(a.id)}><Trash2 className="h-4 w-4" /></Button>
             </div>
           ))}
           {adding ? (
-            <div className="card-oe p-6 md:p-8">
+            <div className="card-site p-6 md:p-8">
               <AddressForm value={draft} onChange={setDraft} errors={errors} />
               <div className="mt-6 flex gap-3">
-                <Button className="btn-oe h-auto" onClick={addAddress}>Salvar endereço</Button>
+                <Button className="btn-site h-auto" onClick={addAddress}>Salvar endereço</Button>
                 <Button variant="ghost" onClick={() => setAdding(false)}>Cancelar</Button>
               </div>
             </div>

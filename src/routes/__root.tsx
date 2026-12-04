@@ -25,7 +25,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl">404</h1>
         <p className="mt-4 text-muted-foreground">Esta página não existe ou foi movida.</p>
-        <Link to="/" className="btn-oe mt-8">Voltar ao início</Link>
+        <Link to="/" className="btn-site mt-8">Voltar ao início</Link>
       </div>
     </div>
   );
@@ -49,11 +49,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="btn-oe"
+            className="btn-site"
           >
             Tentar novamente
           </button>
-          <a href="/" className="btn-oe-outline">Início</a>
+          <a href="/" className="btn-site-outline">Início</a>
         </div>
       </div>
     </div>
@@ -65,8 +65,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PRimtZ — Decoração, acessórios e presentes" },
-      { name: "description", content: "Descubra decoração, organização, acessórios e presentes personalizados na PRimtZ." },
+      { title: "PRimtZ — Mokis colecionáveis e peças personalizadas" },
+      { name: "description", content: "Descubra os Mokis colecionáveis, bonecos, utilitários e peças personalizadas da PRimtZ." },
+      { property: "og:title", content: "PRimtZ — Mokis colecionáveis e peças personalizadas" },
+      { property: "og:description", content: "Monstrinhos em ovos surpresa e ideias personalizadas para colecionar, usar e presentear." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

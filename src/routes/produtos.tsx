@@ -36,7 +36,7 @@ function Produtos() {
     `rounded-sm border px-4 py-2 font-sans text-sm transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary hover:text-primary"}`;
 
   return (
-    <section className="container-oe pt-16">
+    <section className="container-site pt-16">
       <p className="eyebrow">Catálogo</p>
       <h1 className="mt-4 text-5xl md:text-6xl">Produtos</h1>
 

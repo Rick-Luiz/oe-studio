@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { ColorKey } from "@/data/products";
 import { addToCart, cartCount, parseCart, setQty, type CartItem } from "@/lib/cart-logic";
 
-const KEY = "oe-cart";
+const KEY = "primtz-cart";
 
 type CartCtx = {
   items: CartItem[];

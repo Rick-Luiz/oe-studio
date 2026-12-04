@@ -50,8 +50,8 @@ function RedefinirSenha() {
   }
 
   return (
-    <section className="container-oe flex justify-center py-16 md:py-24">
-      <div className="card-oe w-full max-w-md p-8 md:p-10">
+    <section className="container-site flex justify-center py-16 md:py-24">
+      <div className="card-site w-full max-w-md p-8 md:p-10">
         <p className="eyebrow">Minha conta</p>
         <h1 className="mt-3 text-3xl">Criar nova senha</h1>
         {!ready ? (
@@ -63,7 +63,7 @@ function RedefinirSenha() {
               <Input id="new-password" type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="h-12" />
             </div>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" disabled={busy} className="btn-oe h-auto w-full">{busy ? "Salvando…" : "Salvar nova senha"}</Button>
+            <Button type="submit" disabled={busy} className="btn-site h-auto w-full">{busy ? "Salvando…" : "Salvar nova senha"}</Button>
           </form>
         )}
       </div>

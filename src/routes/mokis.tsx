@@ -8,5 +8,5 @@ export const Route = createFileRoute("/mokis")({
 });
 
 function Mokis() {
-  return <><section className="container-oe pt-10"><p className="eyebrow">Colecionáveis PRimtZ</p><h1 className="mt-3 text-5xl md:text-6xl">Mokis</h1><p className="mt-4 max-w-2xl text-muted-foreground">Um ovo. Um novo monstrinho. Uma coleção cheia de personalidade.</p></section><MokiShop /></>;
+  return <><section className="container-site pt-10"><p className="eyebrow">Colecionáveis PRimtZ</p><h1 className="mt-3 text-5xl md:text-6xl">Mokis</h1><p className="mt-4 max-w-2xl text-muted-foreground">Um ovo. Um novo monstrinho. Uma coleção cheia de personalidade.</p></section><MokiShop /></>;
 }

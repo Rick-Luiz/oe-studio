@@ -38,7 +38,7 @@ export function CartDrawer() {
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
             <ShoppingBag className="h-10 w-10 text-muted-foreground" />
-            <Link to="/produtos" search={{}} className="btn-oe-outline" onClick={() => setOpen(false)}>Ver produtos</Link>
+            <Link to="/produtos" search={{}} className="btn-site-outline" onClick={() => setOpen(false)}>Ver produtos</Link>
           </div>
         ) : (
           <>
@@ -83,11 +83,11 @@ export function CartDrawer() {
               </div>
               <p className="text-xs text-muted-foreground">
                 {total != null
-                  ? "Pague aqui com Pix, cartão (até 12x) ou boleto pelo Mercado Pago. Frete e prazo são combinados pelo WhatsApp."
+                  ? "Pague aqui com Pix, cartão (até 12x) ou boleto pelo Mercado Pago. O frete é calculado pelo CEP e somado ao total antes do pagamento."
                   : "O pagamento no site fica disponível para produtos com preço. Pelo WhatsApp combinamos valor, frete e prazo."}
               </p>
               {total != null && (
-                <Button className="btn-oe h-auto w-full" onClick={() => {
+                <Button className="btn-site h-auto w-full" onClick={() => {
                   setOpen(false);
                   void navigate({ to: "/finalizar-compra" });
                 }}>
@@ -95,7 +95,7 @@ export function CartDrawer() {
                 </Button>
               )}
               {wa && (
-                <a href={wa} target="_blank" rel="noreferrer" className={`${total != null ? "btn-oe-outline" : "btn-oe"} w-full`}>Finalizar pedido no WhatsApp</a>
+                <a href={wa} target="_blank" rel="noreferrer" className={`${total != null ? "btn-site-outline" : "btn-site"} w-full`}>Finalizar pedido no WhatsApp</a>
               )}
               <Button variant="ghost" className="w-full text-muted-foreground" onClick={clear}>Esvaziar carrinho</Button>
             </div>

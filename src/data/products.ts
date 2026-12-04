@@ -349,11 +349,17 @@ export const matchesSearch = (p: Product, term: string) => {
   return normalize(haystack).includes(t);
 };
 
-/** Produtos por linha, mantendo a decoração existente no catálogo geral. */
-export const matchesCategory = (p: Product, slug: string) =>
-  p.category === slug ||
-  (slug === "utilitarios" && (p.category === "organizacao" || p.category === "acessorios")) ||
-  (slug === "personalizados" && p.category === "decoracao");
+/** Linha oficial de cada produto; decorações antigas ficam só no catálogo geral. */
+export const productCollection = (p: Product) => {
+  const slug = p.slug === "luminaria-bafo-de-dragao"
+    ? "personalizados"
+    : p.category === "organizacao" || p.category === "acessorios"
+      ? "utilitarios"
+      : p.category;
+  return collections.find((c) => c.slug === slug);
+};
+
+export const matchesCategory = (p: Product, slug: string) => productCollection(p)?.slug === slug;
 export const collectionProducts = (slug: CollectionSlug) => products.filter((p) => matchesCategory(p, slug));
 export const chosenMokis = () => products.filter((p) => p.mokiMode === "chosen");
 export const randomMoki = () => products.find((p) => p.mokiMode === "random");
